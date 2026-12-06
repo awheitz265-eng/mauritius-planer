@@ -803,8 +803,8 @@ function routeKilometers(total,progress){
 if(typeof module!=="undefined") module.exports={plans,base,source,categories,amountCHF,budgetFor,matchesPlan,routeKilometers};
 if(typeof document!=="undefined") {
 const $=(s)=>document.querySelector(s), cards=$("#cards"), detail=$("#detail"), savedBtn=$("#saved"), filters=[...document.querySelectorAll("[data-cat]")];
-let favorite=new Set(), active=null, category="all", onlySaved=false, outline=[], query="", showAll=false;
-const searchInput=$("#find-plan"), clearFind=$("#clear-find"), menu=$("#plan-menu"), more=$("#show-more"), routePrompt=$("#route-prompt");
+let favorite=new Set(), active=null, routeExample=false, category="all", onlySaved=false, outline=[], query="", showAll=false;
+const searchInput=$("#find-plan"), clearFind=$("#clear-find"), menu=$("#plan-menu"), more=$("#show-more");
 let localAllowed=true;
 try { favorite=new Set(JSON.parse(localStorage.getItem("mu-favs-v1")||"[]")); } catch {localAllowed=false;}
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -944,7 +944,6 @@ function openView(view,move=false){
   const b=$("#nav-"+k);
   if(k===tab)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
  }
- if(isRoute){routePrompt.hidden=true;menu.removeAttribute("aria-describedby");}
  const count=$("#nav-saved-num");count.hidden=!favorite.size;count.textContent=String(favorite.size);
  if(!isRoute)pauseRoute();
  if(move){
@@ -962,16 +961,20 @@ function tripReadMore(p){
  const e=tripNotes[p.id];
  return e?'<section class="trip-extra" aria-label="Mehr zum Ausflug"><div><h3>Was euch erwartet</h3><p>'+esc(e[0])+'</p></div><div><h3>So würde ich den Tag planen</h3><p>'+esc(e[1])+'</p></div></section>':"";
 }
-function renderDetail(id,scroll=false){
+function renderDetail(id,scroll=false,isExample=false){
  const p=plans.find(x=>x.id===id); if(!p)return;
- if(active!==id)zoom=false;active=id;detail.hidden=false;
- detail.innerHTML=detailPhoto(p)+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+ '<div class="detail-shortcuts"><button id="jump-map" type="button">Karte &amp; Strecke <span aria-hidden="true">↓</span></button><button id="jump-stops" type="button">Tagesablauf <span aria-hidden="true">↓</span></button></div>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3 id="route-heading" tabindex="-1">Wo liegt der Ausflug?</h3><div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3 id="stops-heading" tabindex="-1">Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+'</a></li>';}).join("")+'</ul></details>';
+ if(active!==id)zoom=false;active=id;routeExample=isExample;detail.hidden=false;
+ detail.innerHTML=detailPhoto(p)+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+ '<div class="detail-shortcuts"><button id="jump-map" type="button">Karte &amp; Strecke <span aria-hidden="true">↓</span></button><button id="jump-stops" type="button">Tagesablauf <span aria-hidden="true">↓</span></button></div>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3 id="route-heading" tabindex="-1">'+(routeExample?'Beispielroute: ':'Route: ')+esc(p.name)+'</h3><div class="route-switch"><label for="route-trip">Ausflug auf der Karte wechseln</label><select id="route-trip"></select></div><div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3 id="stops-heading" tabindex="-1">Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+'</a></li>';}).join("")+'</ul></details>';
+ const routeTrip=$("#route-trip");
+ for(const group of menu.querySelectorAll("optgroup"))routeTrip.append(group.cloneNode(true));
+ routeTrip.value=id;
+ routeTrip.addEventListener("change",()=>{renderDetail(routeTrip.value);focusSection($("#route-heading"));});
  $("#jump-map").addEventListener("click",()=>focusSection($("#route-heading")));
  $("#jump-stops").addEventListener("click",()=>focusSection($("#stops-heading")));
  $("#mark").addEventListener("click",()=>{
   if(favorite.has(id)) favorite.delete(id);else favorite.add(id);
   try{localStorage.setItem("mu-favs-v1",JSON.stringify([...favorite]));}catch{localAllowed=false;}
-  renderDetail(id);$("#mark").focus();if(!localAllowed)$("#mark-note").textContent="Merkliste nur bis zum Schliessen dieser Seite verfügbar.";
+  renderDetail(id,false,routeExample);$("#mark").focus();if(!localAllowed)$("#mark-note").textContent="Merkliste nur bis zum Schliessen dieser Seite verfügbar.";
  });
  updateMap(p);showCards();openView("route",scroll);
 }
@@ -982,9 +985,9 @@ function focusSection(target,section=target){
 }
 $("#nav-discover").addEventListener("click",()=>{onlySaved=false;showCards();openView("discover",true);});
 $("#nav-route").addEventListener("click",()=>{
- if(active){openView("route");syncRoutePreview();focusSection($("#route-heading"));return;}
- openView(onlySaved?"saved":"discover");
- routePrompt.hidden=false;menu.setAttribute("aria-describedby","route-prompt");focusSection(menu,menu.closest(".menu-panel"));
+ if(!active)renderDetail("west",false,true);
+ else{openView("route");syncRoutePreview();}
+ focusSection($("#route-heading"));
 });
 $("#nav-saved").addEventListener("click",()=>{onlySaved=true;category="all";query="";searchInput.value="";showAll=true;showCards();openView("saved",true);});
 menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);else{resetRoute();active=null;applyFilter();}});

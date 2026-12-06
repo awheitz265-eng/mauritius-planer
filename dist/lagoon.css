@@ -64,3 +64,7 @@ a{color:var(--blue)}
 @media(forced-colors:active){.app-nav button[aria-current="page"],.filters button[aria-pressed="true"]{border:2px solid Highlight}.card-tag{border:1px solid CanvasText}}
 
 .card-ai{position:absolute;bottom:5px;left:6px;padding:2px 5px;color:#fff;background:#102d39;border-radius:5px;font-size:.62rem;font-weight:750}
+
+/* Keep the route choice in view instead of redirecting to discovery. */
+.route-switch{margin:6px 0 12px}.route-switch label{display:block;font-weight:750;font-size:.88rem;margin-bottom:4px}
+.route-switch select{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #91aead;background:white;color:var(--ink);font:inherit;border-radius:12px;padding:6px 10px}
