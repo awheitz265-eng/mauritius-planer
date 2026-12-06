@@ -28,14 +28,16 @@ assert.deepEqual(routeKilometers(94,1.2),routeKilometers(94,1));
 assert.deepEqual(routeKilometers(94,-.2),routeKilometers(94,0));
 console.log("Kilometerwerte für Start, Viertel, Ziel und Werte ausserhalb des Bereichs geprüft.");
 
-const {tripNotes, highlightPhotos}=require("./dist/trip-notes.js");
+const {tripNotes, highlightPhotos, heroPhoto, tripPhotoStop}=require("./dist/trip-notes.js");
 assert.deepEqual(Object.keys(tripNotes).sort(), plans.map(p=>p.id).sort());
 for(const p of plans)assert.ok(tripNotes[p.id].length===2&&tripNotes[p.id].every(n=>n.length>=95));
 const stopNames=new Set(plans.flatMap(p=>p.stops.map(s=>s[0])));
-assert.equal(Object.keys(highlightPhotos).length,9);
-for(const [name,[file,caption,author,license,link]] of Object.entries(highlightPhotos)){
+assert.ok(Object.keys(highlightPhotos).length>=11);
+for(const [name,[file,caption,author,license,link,licenseUrl,kind]] of Object.entries(highlightPhotos)){
  assert.ok(stopNames.has(name),name);
- assert.ok(caption&&author&&license&&new URL(link).hostname==="commons.wikimedia.org");
+ assert.ok(caption&&author&&license&&(kind==="illustration"?new URL(link).protocol==="https:":new URL(link).hostname==="commons.wikimedia.org"));
  assert.ok(fs.statSync("dist/"+file).size>1000);
 }
-console.log("30 Detailtexte und 9 ortsgenau zugeordnete, lizenzierte Highlightfotos geprüft.");
+assert.ok(fs.statSync("dist/"+heroPhoto[0]).size>1000);
+assert.ok(Object.keys(tripPhotoStop).every(id=>plans.some(p=>p.id===id&&p.stops.some(s=>s[0]===tripPhotoStop[id]))));
+console.log("30 Detailtexte, Titelmotiv und "+Object.keys(highlightPhotos).length+" zugeordnete Stoppmotive geprüft.");

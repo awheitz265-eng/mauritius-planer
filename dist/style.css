@@ -50,7 +50,8 @@ button,.search-line input,.menu-panel select{min-height:var(--touch);border-radi
 .app-nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:580px;margin:0 auto;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:19px 19px 0 0;box-shadow:0 -5px 24px #14264f16}
 .app-nav button{display:flex;align-items:center;justify-content:center;gap:5px;border-color:transparent;font-weight:750;background:transparent;padding:8px 5px}
 .app-nav button[aria-current="page"]{background:var(--sea);color:var(--ink)}
-.app-nav button:disabled{cursor:default;color:#687791}
+#route-prompt{color:var(--mute);margin:0 0 8px}
+.menu-panel,#route-heading{scroll-margin-top:calc(var(--appbar-height) + env(safe-area-inset-top) + 16px)}
 .nav-count{border-radius:999px;background:#fff;padding:2px 5px;line-height:1.1}
 .route-preview{background:var(--surface);border-radius:21px;padding:15px}
 .route-metric{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}

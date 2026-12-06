@@ -804,7 +804,7 @@ if(typeof module!=="undefined") module.exports={plans,base,source,categories,amo
 if(typeof document!=="undefined") {
 const $=(s)=>document.querySelector(s), cards=$("#cards"), detail=$("#detail"), savedBtn=$("#saved"), filters=[...document.querySelectorAll("[data-cat]")];
 let favorite=new Set(), active=null, category="all", onlySaved=false, outline=[], query="", showAll=false;
-const searchInput=$("#find-plan"), clearFind=$("#clear-find"), menu=$("#plan-menu"), more=$("#show-more");
+const searchInput=$("#find-plan"), clearFind=$("#clear-find"), menu=$("#plan-menu"), more=$("#show-more"), routePrompt=$("#route-prompt");
 let localAllowed=true;
 try { favorite=new Set(JSON.parse(localStorage.getItem("mu-favs-v1")||"[]")); } catch {localAllowed=false;}
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -816,6 +816,23 @@ for(const [cat,label] of Object.entries(categories)){
  const group=document.createElement("optgroup");group.label=label+" (10)";
  plans.filter(x=>x.cat===cat).forEach(p=>{const option=new Option(p.name,p.id);group.append(option);});
  menu.append(group);
+}
+const photoFor=(p)=>highlightPhotos[tripPhotoStop[p.id]]||p.stops.map(s=>highlightPhotos[s[0]]).find(Boolean);
+const photoCredit=(photo)=>photo[6]==="illustration"?'<strong>KI-Illustration · keine Ortsaufnahme.</strong> '+esc(photo[1])+' · <a href="'+esc(photo[4])+'"'+ext+'>Zum Hintergrund</a>':esc(photo[1])+' · <a href="'+esc(photo[4])+'"'+ext+'>'+esc(photo[2])+'</a> · '+(photo[5]?'<a href="'+esc(photo[5])+'"'+ext+'>'+esc(photo[3])+'</a>':esc(photo[3]))+' · verkleinert';
+const heroCredit=$("#hero-photo-credit");
+heroCredit.textContent=heroPhoto ? heroPhoto[1]+' · Bildnachweis' : 'Blue Bay · Bildnachweis';
+const creditsBox=$("#photo-credits");
+heroCredit.addEventListener("click",()=>{creditsBox.open=true;});
+$("#photo-credit-list").innerHTML=[heroPhoto,...Object.values(highlightPhotos)].filter(Boolean).map(photo=>'<li>'+photoCredit(photo)+'</li>').join("");
+const categoryIndex={water:"01",road:"02",rain:"03"};
+function cardHtml(p){
+ const photo=photoFor(p);
+ const tag=categories[p.cat], saved=favorite.has(p.id);
+ return '<button class="card" data-id="'+p.id+'" data-kind="'+p.cat+'"'+(active===p.id?' aria-current="true"':'')+'><span class="card-visual">'+(photo?'<img src="'+esc(photo[0])+'" alt="" loading="lazy" decoding="async">'+(photo[6]==='illustration'?'<span class="card-ai">KI-Illustration</span>':''):'<span class="card-symbol" aria-hidden="true">'+({water:"≈",road:"↗",rain:"◒"}[p.cat])+'</span>')+'<span class="card-tag">'+categoryIndex[p.cat]+' / '+esc(tag)+'</span>'+(saved?'<span class="card-saved" aria-label="Gemerkt">♥</span>':'')+'</span><span class="card-heading"><span class="name">'+esc(p.name)+'</span><span class="card-arrow" aria-hidden="true">↗</span></span><span class="mini">'+esc(p.mini)+'</span><span class="card-meta"><span>'+esc(p.duration)+'</span>'+(budgetFor(p)?'<span>'+esc(budgetFor(p))+'</span>':'')+'</span></button>';
+}
+function detailPhoto(p){
+ const photo=photoFor(p);
+ return photo?'<figure class="detail-photo"><img src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+photoCredit(photo)+'</figcaption></figure>':'';
 }
 function showCards(){
  filters.forEach(x=>x.setAttribute("aria-pressed",x.dataset.cat===category));
@@ -829,7 +846,7 @@ function showCards(){
  more.hidden=!teaser;
  if(teaser)$("#count").textContent=shown.length+" Tagespläne · "+limit+" auf einen Blick";
  menu.value=active||"";
- cards.innerHTML=shown.length?shown.slice(0,limit).map(p=>'<button class="card" data-id="'+p.id+'" data-kind="'+p.cat+'" aria-current="'+(active===p.id)+'"><span class="name">'+esc(p.name)+(favorite.has(p.id)?" ♥":"")+'</span><span class="mini">'+esc(p.mini)+'<br>'+esc(p.duration+(budgetFor(p)?" · "+budgetFor(p):""))+'</span></button>').join(""):'<p class="empty">'+(query?'Kein passender Plan. Versuch einen anderen Begriff oder «Alle 30».':'Keine gemerkten Pläne in dieser Kategorie.')+'</p>';
+ cards.innerHTML=shown.length?shown.slice(0,limit).map(cardHtml).join(""):'<div class="empty"><strong>'+ (query?'Keine passenden Ausflüge':'Noch keine passenden Merkpunkte')+'</strong><p>'+(query?'Versuch es mit «Boot», «Wasserfall» oder einem Ortsnamen.':'Über «Ausflüge» findest du alle 30 Ideen. Speichern kannst du sie im jeweiligen Ausflug.')+'</p></div>';
 }
 const places=[
  ["Port Louis",57.503,-20.169],["Mahébourg",57.703,-20.409],
@@ -927,7 +944,7 @@ function openView(view,move=false){
   const b=$("#nav-"+k);
   if(k===tab)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
  }
- $("#nav-route").disabled=!active;
+ if(isRoute){routePrompt.hidden=true;menu.removeAttribute("aria-describedby");}
  const count=$("#nav-saved-num");count.hidden=!favorite.size;count.textContent=String(favorite.size);
  if(!isRoute)pauseRoute();
  if(move){
@@ -938,8 +955,8 @@ function openView(view,move=false){
 }
 function stopDetails(s,i){
  const photo=highlightPhotos[s[0]];
- const pic=photo?'<figure class="stop-photo"><img loading="lazy" decoding="async" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+esc(photo[1])+'<br><a href="'+esc(photo[4])+'"'+ext+'>'+esc(photo[2])+'</a> · '+(photo[5]?'<a href="'+esc(photo[5])+'"'+ext+'>'+esc(photo[3])+'</a>':esc(photo[3]))+' · für die App verkleinert</figcaption></figure>':"";
- return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?'Foto &amp; Tipp':'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+ext+'>In Google Maps öffnen</a></div></details></li>';
+ const pic=photo?'<figure class="stop-photo"><img loading="lazy" decoding="async" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+photoCredit(photo)+'</figcaption></figure>':"";
+ return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+ext+'>In Google Maps öffnen</a></div></details></li>';
 }
 function tripReadMore(p){
  const e=tripNotes[p.id];
@@ -948,7 +965,9 @@ function tripReadMore(p){
 function renderDetail(id,scroll=false){
  const p=plans.find(x=>x.id===id); if(!p)return;
  if(active!==id)zoom=false;active=id;detail.hidden=false;
- detail.innerHTML=(p.image?'<div class="detailImg" role="img" aria-label="'+esc(p.image==="bay"?"Blue Bay":p.image==="morne"?"Le Morne":"Chamarel-Wasserfall")+'" style="background-image:url('+p.image+'.webp)"></div>':"")+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3>Wo liegt der Ausflug?</h3><div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3>Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+'</a></li>';}).join("")+'</ul></details>';
+ detail.innerHTML=detailPhoto(p)+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+ '<div class="detail-shortcuts"><button id="jump-map" type="button">Karte &amp; Strecke <span aria-hidden="true">↓</span></button><button id="jump-stops" type="button">Tagesablauf <span aria-hidden="true">↓</span></button></div>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3 id="route-heading" tabindex="-1">Wo liegt der Ausflug?</h3><div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3 id="stops-heading" tabindex="-1">Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+'</a></li>';}).join("")+'</ul></details>';
+ $("#jump-map").addEventListener("click",()=>focusSection($("#route-heading")));
+ $("#jump-stops").addEventListener("click",()=>focusSection($("#stops-heading")));
  $("#mark").addEventListener("click",()=>{
   if(favorite.has(id)) favorite.delete(id);else favorite.add(id);
   try{localStorage.setItem("mu-favs-v1",JSON.stringify([...favorite]));}catch{localAllowed=false;}
@@ -956,11 +975,19 @@ function renderDetail(id,scroll=false){
  });
  updateMap(p);showCards();openView("route",scroll);
 }
-function applyFilter(){resetRoute();active=null;showAll=false;showCards();openView("discover");}
+function applyFilter(){showAll=false;showCards();openView("discover");}
+function focusSection(target,section=target){
+ target.focus({preventScroll:true});
+ section.scrollIntoView({block:"start",behavior:"instant"});
+}
 $("#nav-discover").addEventListener("click",()=>{onlySaved=false;showCards();openView("discover",true);});
-$("#nav-route").addEventListener("click",()=>{if(active){openView("route",true);syncRoutePreview();}});
+$("#nav-route").addEventListener("click",()=>{
+ if(active){openView("route");syncRoutePreview();focusSection($("#route-heading"));return;}
+ openView(onlySaved?"saved":"discover");
+ routePrompt.hidden=false;menu.setAttribute("aria-describedby","route-prompt");focusSection(menu,menu.closest(".menu-panel"));
+});
 $("#nav-saved").addEventListener("click",()=>{onlySaved=true;category="all";query="";searchInput.value="";showAll=true;showCards();openView("saved",true);});
-menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);else applyFilter();});
+menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);else{resetRoute();active=null;applyFilter();}});
 more.addEventListener("click",()=>{showAll=true;showCards();const newlyVisible=cards.querySelector("button:nth-child(10)");if(newlyVisible)newlyVisible.focus();});
 filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;applyFilter();}));
 savedBtn.addEventListener("click",()=>{onlySaved=!onlySaved;applyFilter();});

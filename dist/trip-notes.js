@@ -34,7 +34,12 @@ const tripNotes={
 };
 
 // Image credits identify the exact scene; resized copies of new photos are stored locally.
+const heroPhoto=["highlights/hero.webp","Halbinsel Le Morne","dronepicr","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_peninsula_Le_Morne_in_Mauritius_(53698115579).jpg","https://creativecommons.org/licenses/by/2.0/"];
+const tripPhotoStop={islands:"Île aux Cerfs",north:"Jardin botanique de Pamplemousses",west:"Le Morne Public Beach",glass:"Mauritius Glass Gallery, Phoenix"};
 const highlightPhotos={
+ "Mauritius Glass Gallery, Phoenix":["highlights/glass-illustration.webp","Glas aus wiederverwendeten Flaschen, inspiriert vom Handwerk in Phoenix","OpenAI","KI-Illustration","https://phoenixbev.mu/rgb-campaign/",null,"illustration"],
+ "Île aux Cerfs":["highlights/cerfs.webp","Luftaufnahme der Île aux Cerfs","Arne Müseler / www.arne-mueseler.com","CC BY-SA 3.0 DE","https://commons.wikimedia.org/wiki/File:Mauritius_Ile_aux_Cerfs_aerial.jpg","https://creativecommons.org/licenses/by-sa/3.0/de/"],
+ "Black River Gorges Viewpoint":["highlights/gorges.webp","Panorama des Black River Gorges Nationalparks","carrotmadman6","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Black_River_Gorges_Panorama_(4823294261).jpg","https://creativecommons.org/licenses/by/2.0/"],
  "Blue Bay Public Beach":["bay.webp","Blue Bay: Blick über Strand und Lagune","Guallendra","CC0 1.0","https://commons.wikimedia.org/wiki/File:Blue_Bay_Beach_Mahebourg,_Mauritius.jpg","https://creativecommons.org/publicdomain/zero/1.0/"],
  "Chamarel 7 Coloured Earth Geopark":["chamarel.webp","Der Chamarel-Wasserfall, ein Halt im Geopark","Máth Dávid","CC0 1.0","https://commons.wikimedia.org/wiki/File:Chamarel_Falls,_Mauritius.JPG","https://creativecommons.org/publicdomain/zero/1.0/"],
  "Le Morne Public Beach":["morne.webp","Die Bergkulisse von Le Morne","Máth Dávid","CC0 1.0","https://commons.wikimedia.org/wiki/File:Le_Morne,_Mauritius.JPG","https://creativecommons.org/publicdomain/zero/1.0/"],
@@ -45,4 +50,4 @@ const highlightPhotos={
  "Flic en Flac Public Beach":["highlights/flic.webp","Blick auf den Strand von Flic en Flac","Aurelian Sandulescu","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Flic_en_Flac,_Mauritius.jpg","https://creativecommons.org/licenses/by/2.0/"],
  "Aapravasi Ghat":["highlights/ghat.webp","Die Gedenkstätte Aapravasi Ghat in Port Louis","Suyash Dwivedi","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Apravasi_Ghat_Mauritius_01.jpg","https://creativecommons.org/licenses/by-sa/4.0/"]
 };
-if(typeof module!=="undefined")module.exports={tripNotes,highlightPhotos};
+if(typeof module!=="undefined")module.exports={tripNotes,highlightPhotos,heroPhoto,tripPhotoStop};
