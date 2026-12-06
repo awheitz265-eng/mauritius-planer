@@ -795,7 +795,12 @@ function matchesPlan(p,query){
  const idx=fold([p.name,p.mini,p.tone,p.stops.map(x=>x[0]).join(" "),(p.tags||tags[p.id]||"")].join(" ")).split(" ");
  return words.every(w=>{const key=aliases[w]||w;return idx.some(t=>t===key||(key.length>=3&&t.startsWith(key)));});
 }
-if(typeof module!=="undefined") module.exports={plans,base,source,categories,amountCHF,budgetFor,matchesPlan};
+const kmDecimal=new Intl.NumberFormat("de-CH",{minimumFractionDigits:1,maximumFractionDigits:1});
+function routeKilometers(total,progress){
+ const km=Math.max(0,Number(total)||0), t=Math.min(1,Math.max(0,Number(progress)||0));
+ return {done:kmDecimal.format(km*t),total:String(km)};
+}
+if(typeof module!=="undefined") module.exports={plans,base,source,categories,amountCHF,budgetFor,matchesPlan,routeKilometers};
 if(typeof document!=="undefined") {
 const $=(s)=>document.querySelector(s), cards=$("#cards"), detail=$("#detail"), savedBtn=$("#saved"), filters=[...document.querySelectorAll("[data-cat]")];
 let favorite=new Set(), active=null, category="all", onlySaved=false, outline=[], query="", showAll=false;
@@ -847,11 +852,14 @@ function resetRoute(id=null){
  pauseRoute();Object.assign(routePreview,{id,position:0,visible:false});
 }
 function syncRoutePreview(){
- const play=$("#route-play"),slider=$("#route-position"),way=$("#route-line"),dot=$("#route-dot"),pct=$("#route-percent");
- if(!play||!slider||!way||!dot||!pct)return;
+ const play=$("#route-play"),slider=$("#route-position"),way=$("#route-line"),dot=$("#route-dot"),pct=$("#route-percent"),km=$("#route-km");
+ if(!play||!slider||!way||!dot||!pct||!km)return;
  const value=routePreview.position;
  play.textContent=motion.matches?"Ganze Strecke zeigen":routePreview.playing?"Pause":value>=1?"Nochmal abspielen":value>0?"Fortsetzen":"Route abspielen";
  slider.value=String(Math.round(value*100));pct.textContent=Math.round(value*100)+" %";
+ const numbers=routeKilometers(km.dataset.total,value);
+ km.textContent=numbers.done;
+ slider.setAttribute("aria-valuetext",numbers.done+" von "+numbers.total+" Kilometern in der Vorschau");
  way.setAttribute("visibility",routePreview.visible&&value>0?"visible":"hidden");
  way.setAttribute("stroke-dasharray",(value*1000)+" 1000");
  const end=way.getPointAtLength(way.getTotalLength()*value);
@@ -898,7 +906,7 @@ function mapHtml(p){
  const start=coords(...p.stops[0].slice(1,3)),end=coords(...p.stops.at(-1).slice(1,3));
  const boat=(p.id==="islands"||p.boat)?'<path d="M '+start.join(" ")+' Q '+(Math.max(start[0],end[0])+42)+' '+((start[1]+end[1])/2+18)+' '+end.join(" ")+'" fill="none" stroke="#7b367d" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>':"";
  const width=path?' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"':'';
- const replay=path?'<div class="route-preview" role="group" aria-label="Interaktive Strassenvorschau"><div class="route-actions"><button id="route-play" type="button">Route abspielen</button><button id="route-reset" type="button">Zurücksetzen</button></div><label for="route-position">Streckenfortschritt <span id="route-percent">0 %</span></label><input id="route-position" type="range" min="0" max="100" step="1" value="0"><p>Ab Shandrani und zurück. '+(boat?'Gezeigt wird nur die Strassenfahrt bis zum Boot und zurück. ':'')+'Die Vorschau zeigt die Reihenfolge, nicht das Fahrtempo.</p></div>':"";
+ const replay=path?'<div class="route-preview" role="group" aria-label="Interaktive Strassenvorschau"><div class="route-metric"><div><span class="route-kicker">Streckenvorschau</span><strong id="route-km" data-total="'+route.km+'">0.0</strong> <span class="route-total">/ ca. '+route.km+' km</span></div><span id="route-percent" aria-hidden="true">0 %</span></div><label class="visually-hidden" for="route-position">Streckenfortschritt</label><input id="route-position" type="range" min="0" max="100" step="1" value="0"><div class="route-actions"><button id="route-play" type="button">Route abspielen</button><button id="route-reset" type="button">Zurücksetzen</button></div><p>Ab Shandrani und zurück. '+(boat?'Gezeigt wird nur die Strassenfahrt bis zum Boot und zurück. ':'')+'Die Vorschau zeigt die Reihenfolge, nicht das Fahrtempo.</p></div>':"";
  const highlight=path?'<polyline id="route-line" points="'+path+'" pathLength="1000" stroke="#bb3d13" stroke-width="'+(4.5*factor)+'" stroke-linecap="round" stroke-linejoin="round" fill="none" visibility="hidden"/><circle id="route-dot" r="'+(6*factor)+'" fill="#bb3d13" stroke="#fff" stroke-width="'+(2*factor)+'" visibility="hidden"/>':"";
  return '<div class="map-tools"><button id="mapzoom" type="button" aria-pressed="'+zoom+'">'+(zoom?'Ganze Insel':'Route vergrössern')+'</button></div><svg viewBox="'+box.join(" ")+'" role="img" aria-label="Mauritius, Lagekarte für '+esc(p.name)+'"><rect x="0" y="0" width="425" height="485" fill="#dfedf9"/><polygon points="'+poly+'" fill="#fff7df" stroke="#9e8d70" stroke-width="1.2"/>'+(path?'<polyline points="'+path+'" stroke="#fff" stroke-width="6" fill="none"'+width+'/><polyline points="'+path+'" stroke="#2456db" stroke-width="3.5" fill="none"'+width+'/>':"")+boat+labels+highlight+markers+'</svg>'+replay+'<p><strong>H</strong> Shandrani, <strong>'+(p.stops.length===1?"1":"1–"+p.stops.length)+'</strong> Stopps wie im Tagesablauf.</p>'+(route?'<p><span class="swatch"></span> <strong>ca. '+route.km+' km Strasse</strong> inkl. Rückfahrt'+((p.id==="islands"||p.boat)?' · nur Transfer zum Boot':'')+'. '+(route.via?.length?'Über '+esc(route.via.join(', '))+'.':'')+'</p>':'')+(boat?'<p><span class="swatch boat"></span> Bootsetappe nur schematisch; den Kurs bestimmt die Crew.</p>':'')+'<p>Orientierung, keine Live-Navigation. <a href="https://www.openstreetmap.org/copyright"'+ext+'>© OpenStreetMap-Mitwirkende</a> · OSRM</p>';
 }
@@ -907,6 +915,26 @@ function updateMap(p){
  if(routePreview.id!==p.id)resetRoute(p.id);
  bindRoutePreview();
  $("#mapzoom").addEventListener("click",()=>{zoom=!zoom;updateMap(p);$("#mapzoom").focus();});
+}
+function openView(view,move=false){
+ const isRoute=view==="route"&&!!active;
+ $("#chooser").hidden=isRoute;
+ $("#welcome").hidden=isRoute;
+ $("#travel-notes").hidden=isRoute;
+ detail.hidden=!isRoute;
+ const tab=isRoute?"route":onlySaved?"saved":"discover";
+ for(const k of ["discover","route","saved"]){
+  const b=$("#nav-"+k);
+  if(k===tab)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+ }
+ $("#nav-route").disabled=!active;
+ const count=$("#nav-saved-num");count.hidden=!favorite.size;count.textContent=String(favorite.size);
+ if(!isRoute)pauseRoute();
+ if(move){
+  const target=isRoute?$("#dtitle"):$("#question");
+  target.setAttribute("tabindex","-1");target.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:"instant"});
+ }
 }
 function renderDetail(id,scroll=false){
  const p=plans.find(x=>x.id===id); if(!p)return;
@@ -917,9 +945,12 @@ function renderDetail(id,scroll=false){
   try{localStorage.setItem("mu-favs-v1",JSON.stringify([...favorite]));}catch{localAllowed=false;}
   renderDetail(id);$("#mark").focus();if(!localAllowed)$("#mark-note").textContent="Merkliste nur bis zum Schliessen dieser Seite verfügbar.";
  });
- updateMap(p);showCards();if(scroll){$("#dtitle").focus({preventScroll:true});detail.scrollIntoView({block:"start"});}
+ updateMap(p);showCards();openView("route",scroll);
 }
-function applyFilter(){resetRoute();active=null;showAll=false;detail.hidden=true;showCards();}
+function applyFilter(){resetRoute();active=null;showAll=false;showCards();openView("discover");}
+$("#nav-discover").addEventListener("click",()=>{onlySaved=false;showCards();openView("discover",true);});
+$("#nav-route").addEventListener("click",()=>{if(active){openView("route",true);syncRoutePreview();}});
+$("#nav-saved").addEventListener("click",()=>{onlySaved=true;category="all";query="";searchInput.value="";showAll=true;showCards();openView("saved",true);});
 menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);else applyFilter();});
 more.addEventListener("click",()=>{showAll=true;showCards();const newlyVisible=cards.querySelector("button:nth-child(10)");if(newlyVisible)newlyVisible.focus();});
 filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;applyFilter();}));
@@ -928,7 +959,7 @@ searchInput.addEventListener("input",()=>{query=searchInput.value.trim();applyFi
 clearFind.addEventListener("click",()=>{query="";searchInput.value="";applyFilter();searchInput.focus();});
 document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{category="all";onlySaved=false;query=b.dataset.search;searchInput.value=query;applyFilter();}));
 cards.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)renderDetail(b.dataset.id,true);});
-showCards();
+showCards();openView("discover");
 const getJSON=(path)=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json();});
 Promise.allSettled([getJSON("island.json"),getJSON("routes.json")]).then(([o,d])=>{if(o.status==="fulfilled")outline=o.value;if(d.status==="fulfilled")routeData=d.value;if(active)updateMap(plans.find(x=>x.id===active));});
 }

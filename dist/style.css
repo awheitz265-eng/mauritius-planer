@@ -18,3 +18,52 @@
 #route-position{display:block;width:100%;margin:.35rem 0;min-height:28px;accent-color:#bb3d13}
 .route-preview p{margin:.3rem 0 0;line-height:1.45}
 .route-actions button:focus-visible,#route-position:focus-visible{outline:3px solid #2456db;outline-offset:2px}
+
+/* Figma UI: klare Ebenen, kompakte App-Leisten und Touch-Komponenten. */
+:root{--paper:#edf2fa;--blue:#214bc7;--surface:#fff;--sea:#dce9fc;--line:#cbd7ec;--radius:15px;--touch:48px;--appbar-height:62px}
+[hidden]{display:none!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+.wrap,.hero .wrap{width:min(1050px,calc(100% - 36px))}
+.appbar{position:sticky;inset-block-start:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);}
+.appbar-inner{display:flex;align-items:center;gap:10px;min-height:var(--appbar-height)}
+.appbar-inner strong{font-size:1.25rem;letter-spacing:-.025em}
+.app-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--ink);color:white;font-weight:800;}
+.app-wordmark{margin-left:auto;letter-spacing:.08em;text-transform:uppercase;font-weight:800;font-size:.8rem;color:var(--mute)}
+.hero{padding:clamp(22px,5vw,50px) 0;background-position:center 55%}
+.hero h1{font:750 clamp(2.05rem,5vw,3.4rem)/1.05 system-ui,sans-serif;letter-spacing:-.04em;margin:.4rem 0 .6rem}
+.hero h1 br{display:none}.hero h1 br::after{content:" "}
+.hero p{margin:.1rem 0 0;font-size:1rem}
+.chooser,.notes{margin:24px 0}
+.sectionhead h2,.detail h2,.notes h2{font:750 clamp(1.55rem,4vw,2.4rem)/1.13 system-ui,sans-serif;letter-spacing:-.03em}
+.detail{border-radius:22px;margin:18px 0 28px;scroll-margin-top:calc(var(--appbar-height) + 8px)}
+.detailImg{height:clamp(110px,21vw,210px)}.detail .panel{border-radius:18px}
+button,.search-line input,.menu-panel select{min-height:var(--touch);border-radius:var(--radius)}
+.filters{margin-top:13px;gap:7px}
+.filters button,.quick-find button{padding-inline:13px}
+.search-panel,.menu-panel{margin-top:13px}
+.cards{gap:10px}
+.card{border-top:1px solid var(--line);border-left:4px solid var(--blue);padding:13px 12px;min-height:92px;gap:4px}
+.card[data-kind=road]{border-top-color:var(--line);border-left-color:var(--coral)}
+.card[data-kind=rain]{border-top-color:var(--line);border-left-color:#916700}
+.card .name{font:750 1rem/1.2 system-ui,sans-serif}
+.card .mini{line-height:1.38}
+.app-nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:580px;margin:0 auto;padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:19px 19px 0 0;box-shadow:0 -5px 24px #14264f16}
+.app-nav button{display:flex;align-items:center;justify-content:center;gap:5px;border-color:transparent;font-weight:750;background:transparent;padding:8px 5px}
+.app-nav button[aria-current="page"]{background:var(--sea);color:var(--ink)}
+.app-nav button:disabled{cursor:default;color:#687791}
+.nav-count{border-radius:999px;background:#fff;padding:2px 5px;line-height:1.1}
+.route-preview{background:var(--surface);border-radius:21px;padding:15px}
+.route-metric{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.route-kicker{display:block;color:var(--blue);font-size:.8rem;letter-spacing:.075em;font-weight:800;text-transform:uppercase}
+#route-km{font-size:clamp(1.8rem,6vw,2.25rem);line-height:1.25;font-variant-numeric:tabular-nums}
+.route-total,#route-percent{font-size:.95rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.route-actions{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin:0 0 8px}
+.route-actions button{min-height:var(--touch)}
+#route-play{background:var(--blue);border-color:var(--blue)}
+#route-reset{background:var(--sea);border-color:var(--sea)}
+#route-position{min-height:44px;margin:0 0 4px}
+.route-preview p{font-size:.875rem}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:520px){.wrap,.hero .wrap{width:calc(100% - 24px)}.hero{padding:20px 0}.cards{grid-template-columns:1fr 1fr}.detailTop,.sources{padding:14px}.cols{padding:0 10px 14px}.detail .panel{padding:12px}.chooser{margin-top:16px}.sectionhead{align-items:center}}
+@media(max-width:365px){.cards{grid-template-columns:1fr}.route-actions{grid-template-columns:1fr}.filters button{padding-inline:9px}.app-nav button{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}

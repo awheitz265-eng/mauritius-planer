@@ -1,4 +1,4 @@
-const assert=require("node:assert/strict");const fs=require("node:fs");const {plans,base,source,categories,budgetFor,matchesPlan}=require("./dist/app.js");
+const assert=require("node:assert/strict");const fs=require("node:fs");const {plans,base,source,categories,budgetFor,matchesPlan,routeKilometers}=require("./dist/app.js");
 assert.equal(plans.length,30);assert.equal(new Set(plans.map(p=>p.id)).size,30);
 for(const c of Object.keys(categories))assert.equal(plans.filter(p=>p.cat===c).length,10);
 const expected={blue:"ca. CHF 33",islands:"ca. CHF 129",west:"ca. CHF 29",north:"ca. CHF 11",penny:"ca. CHF 12",sugar:"ca. CHF 44","blue-long":"ca. CHF 72",benitiers:"ca. CHF 155",ebony:"ca. CHF 22",ferney:"ca. CHF 42",vanille:"ca. CHF 35",labourd:"ca. CHF 27"};
@@ -20,3 +20,10 @@ assert.deepEqual(ids("unbekannter Suchbegriff"),[]);
 assert.equal(ids("").length,30);
 assert.ok(JSON.parse(fs.readFileSync("dist/island.json","utf8")).length>20);
 console.log("30 Pläne / 10 je Kategorie; 29 Rundfahrten, 12 CHF-Preiswerte, Links, Suchtags und Quellverweise geprüft.");
+
+assert.deepEqual(routeKilometers(94,0),{done:"0.0",total:"94"});
+assert.deepEqual(routeKilometers(94,.25),{done:"23.5",total:"94"});
+assert.deepEqual(routeKilometers(94,1),{done:"94.0",total:"94"});
+assert.deepEqual(routeKilometers(94,1.2),routeKilometers(94,1));
+assert.deepEqual(routeKilometers(94,-.2),routeKilometers(94,0));
+console.log("Kilometerwerte für Start, Viertel, Ziel und Werte ausserhalb des Bereichs geprüft.");
