@@ -67,3 +67,23 @@ button,.search-line input,.menu-panel select{min-height:var(--touch);border-radi
 @media(max-width:520px){.wrap,.hero .wrap{width:calc(100% - 24px)}.hero{padding:20px 0}.cards{grid-template-columns:1fr 1fr}.detailTop,.sources{padding:14px}.cols{padding:0 10px 14px}.detail .panel{padding:12px}.chooser{margin-top:16px}.sectionhead{align-items:center}}
 @media(max-width:365px){.cards{grid-template-columns:1fr}.route-actions{grid-template-columns:1fr}.filters button{padding-inline:9px}.app-nav button{font-size:.86rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Ausflugsdetails: Redaktionstext nur im geöffneten Plan, Fotos auf Abruf. */
+.trip-extra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;padding:16px;background:#edf3fe;border:1px solid #d8e4fa;border-radius:16px}
+.trip-extra h3{margin:0;font-size:1rem;line-height:1.28}
+.trip-extra p{margin:.35rem 0 0;color:#263b63;font-size:.96rem;line-height:1.52}
+.stop-detail{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff}
+.stop-detail summary{display:flex;align-items:flex-start;justify-content:space-between;min-height:52px;gap:9px;padding:10px 11px;list-style:none;color:var(--ink)}
+.stop-detail summary::-webkit-details-marker{display:none}
+.stop-detail summary:focus-visible{outline-offset:0;border-radius:12px}
+.stop-time{display:block;font-size:.83rem;color:var(--mute);font-weight:550;margin-top:2px}
+.stop-expand{flex:0 0 auto;padding:4px 6px;background:var(--sea);color:#223b76;border-radius:8px;font-weight:750;font-size:.72rem}
+.stop-detail[open] .stop-expand{background:var(--ink);color:white}
+.stop-body{padding:0 11px 12px}
+.stop-body p{margin:5px 0 8px}
+.stop-photo{margin:0 0 9px}
+.stop-photo img{display:block;width:100%;height:auto;max-height:290px;object-fit:contain;background:#edf3fe;border-radius:9px}
+.stop-photo figcaption{font-size:.78rem;color:var(--mute);margin:4px 0 0;line-height:1.38}
+.timeline .pin{margin-top:12px}
+@media(max-width:640px){.trip-extra{grid-template-columns:1fr;gap:12px;padding:13px}}
+@media(max-width:365px){.stop-detail summary{display:grid;gap:5px}.stop-expand{justify-self:start}}

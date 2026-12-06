@@ -27,3 +27,15 @@ assert.deepEqual(routeKilometers(94,1),{done:"94.0",total:"94"});
 assert.deepEqual(routeKilometers(94,1.2),routeKilometers(94,1));
 assert.deepEqual(routeKilometers(94,-.2),routeKilometers(94,0));
 console.log("Kilometerwerte für Start, Viertel, Ziel und Werte ausserhalb des Bereichs geprüft.");
+
+const {tripNotes, highlightPhotos}=require("./dist/trip-notes.js");
+assert.deepEqual(Object.keys(tripNotes).sort(), plans.map(p=>p.id).sort());
+for(const p of plans)assert.ok(tripNotes[p.id].length===2&&tripNotes[p.id].every(n=>n.length>=95));
+const stopNames=new Set(plans.flatMap(p=>p.stops.map(s=>s[0])));
+assert.equal(Object.keys(highlightPhotos).length,9);
+for(const [name,[file,caption,author,license,link]] of Object.entries(highlightPhotos)){
+ assert.ok(stopNames.has(name),name);
+ assert.ok(caption&&author&&license&&new URL(link).hostname==="commons.wikimedia.org");
+ assert.ok(fs.statSync("dist/"+file).size>1000);
+}
+console.log("30 Detailtexte und 9 ortsgenau zugeordnete, lizenzierte Highlightfotos geprüft.");
