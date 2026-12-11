@@ -89,8 +89,8 @@ Object.assign(source,{
     "https://www.mauritiuspost.mu/postal-museum/"
   ],
   "nature": [
-    "Mauritius Museums Council: Natural History Museum",
-    "https://mauritiusmuseums.govmu.org/mauritiusmuseums/"
+    "Mauritius Museums Council: Besuchszeiten und Eintritt",
+    "https://mauritiusmuseums.govmu.org/mauritiusmuseums/?page_id=1876"
   ],
   "labour": [
     "Domaine de Labourdonnais: Tickets",
@@ -101,8 +101,8 @@ Object.assign(source,{
     "https://groupe-saintaubin.com/en/our-domains/domaine-de-bois-cheri/"
   ],
   "curious": [
-    "Curious Mauritius: Tickets",
-    "https://curiousmauritius.com/tickets/"
+    "Curious Mauritius: Discovery Pass für Nichtresidenten",
+    "https://curiousmauritius.com/booking/curious-mauritius-non-resident/"
   ],
   "aubin": [
     "Groupe Saint Aubin: Domaine de Saint Aubin",
@@ -112,9 +112,9 @@ Object.assign(source,{
 const plans=[
  {id:"hotel",cat:"water",name:"Das Riff vor der Tür",mini:"Schwimmen nur bei Freigabe · kein Boot",duration:"2–4 Std.",drive:"Kein Auto",image:"bay",tone:"Der Ankunftstag ohne Eile",intro:"Ein langsamer Start mit der TG‑7: nur bei ruhigem Wasser und guter Sicht, dann bleibt der Nachmittag frei.",warning:"An der Wassersportstation nach offenem Einstieg und aktuellen Badezonen fragen. Bei Strömung, auflandigen Wellen oder schlechter Sicht an Land bleiben. Nicht allein schnorcheln, Riff nicht berühren.",stops:[[...base,"Vormittag","An der Wassersportstation Bedingungen und erlaubten Einstieg klären. Eigenes Schnorchelzeug einplanen."],["Shandrani · Hotelstrand",57.70732,-20.44785,"Bei Freigabe","Eine kurze Runde zu zweit, dann Foto- und Getränkepause. Kein bestimmter Einstieg in der Karte markiert."]],fees:[],budget:"Kein externer Eintritt eingeplant. Hotelangebote, Ausrüstung und Mittagessen sind nicht eingerechnet; Konditionen vor Ort fragen.",refs:["hotel","weather"]},
  {id:"blue",cat:"water",name:"Blue Bay im Glasbodenboot",mini:"Kurzer Bootsausflug · Mahébourg",duration:"4–5 Std.",drive:"40–65 Min. Auto total, Schätzung",image:"bay",tone:"Der kurze Bootstag",intro:"Erst vom Boot ins Wasser schauen, dann nach Bedingungen mit Maske hinein. Der Nachmittag gehört Mahébourg.",warning:"Abfahrt und Rückkehr am öffentlichen Strand von Blue Bay mit dem Anbieter bestätigen. Schnorcheln nur an den vom Guide freigegebenen Stellen. Das National History Museum in Mahébourg ist derzeit wegen Renovation als geschlossen gemeldet.",stops:[["Blue Bay Public Beach",57.71635,-20.44304,"Vormittag","Glasbodenboot, rund 1 Stunde laut Anbieter; Termin und Treffpunkt bestätigen."],["Mahébourg Waterfront",57.710,-20.405,"Mittags","Am Ufer spazieren und kreolisch essen."]],fees:[["Totof: 1 Stunde","EUR",18]],budget:"Veröffentlichter Preis pro Erwachsenem × 2. Mittagessen und Transfer extra oder selbst organisiert.",refs:["short","museum","weather"]},
- {id:"islands",cat:"water",name:"Fünf Inseln und eine Lagune",mini:"Langer Bootsausflug · Île aux Cerfs",duration:"7–8 Std. inkl. Puffer",drive:"Transfer zum Anleger separat",image:"bay",tone:"Der zweite Bootstag",intro:"Viel Wasser, wenig Planung: Die Tour verbindet Inselstopps, einen Schnorchelhalt und ein BBQ. Am besten auf den ruhigsten passenden Tag legen.",warning:"Bei Wind und Wellengang mit dem Anbieter verschieben. Nicht als Delfin- oder Tiersichtungstour einplanen. Den tatsächlichen Treffpunkt und die Abfahrtszeit bestätigen.",stops:[["Blue Bay Public Beach",57.71635,-20.44304,"Morgens","Anbieter-Treffpunkt prüfen und mit etwas Puffer vor Ort sein."],["Île aux Cerfs",57.804,-20.274,"Unterwegs","Schnorchelhalt und BBQ laut Veranstalter. Die Insel ist ein ausgewählter Stopp; weitere Etappen und Reihenfolge bestimmt die Crew."]],fees:[["Totof: 5 Islands Tour","EUR",70]],budget:"Veröffentlichter Preis pro Erwachsenem × 2; BBQ laut Anbieter dabei. Hoteltransfer und Extras nicht enthalten.",refs:["long","weather"]},
- {id:"west",cat:"road",name:"Chamarel und Le Morne",mini:"Wasserfall · sieben Farben · Lagune",duration:"7–8 Std.",drive:"2¾–3¾ Std. Auto total, Schätzung",image:"chamarel",tone:"Der grösste Landschaftswechsel",intro:"Morgens Wasserfall und Vulkanfarben, nachmittags der Blick auf Le Morne. Zwei starke Stopps sind besser als fünf gehetzte.",warning:"Bei tiefen Wolken oder starkem Regen die Höhenrunde verschieben. Le Morne ist hier ein Fotostopp, keine Bergtour.",stops:[["Chamarel 7 Coloured Earth Geopark",57.374,-20.441,"Am Vormittag","Wasserfall-Aussicht und farbige Dünen. Laut Geopark gehören die Aussichtspunkte zum Eintritt."],["Le Morne Public Beach",57.312,-20.453,"Nachmittags","Kurze Fotopause am öffentlichen Strand. Le Morne ist auch ein Erinnerungsort der Geschichte der Sklaverei."]],fees:[["Chamarel Geopark","MUR",800]],budget:"Nichtresidenten-Tarif für zwei. Kein Ebony-Forest-Ticket, keine Miete, kein Treibstoff und kein Mittagessen eingerechnet.",refs:["cham","morne"]},
- {id:"south",cat:"road",name:"Der wilde Süden",mini:"Klippen · Souillac · Bel Ombre",duration:"5–7 Std.",drive:"2–2¾ Std. Auto total, Schätzung",tone:"Südwind statt Strandliege",intro:"Bei Gris Gris schlägt der Ozean direkt an die Küste. Danach wird der Tag in Souillac und Bel Ombre gemächlicher.",warning:"Gris Gris ist kein Bade- oder Schnorchelstrand. Auf markierten Wegen bleiben und bei starkem Regen oder Wind die Klippen auslassen.",stops:[["Gris Gris Public Beach",57.529,-20.524,"Vormittag","Aussicht von oben. Nur schauen, nicht ins Wasser."],["Souillac",57.516,-20.516,"Mittags","Essenspause im Ort, ohne festen Restauranttermin."],["Bel Ombre",57.413,-20.506,"Nachmittags","Kurzer Halt an der Küste, dann zurück nach Shandrani."]],fees:[],budget:"Kein bezahlter Programmpunkt eingeplant. Mittagessen und Zufahrt separat; Park- und Mietwagenkosten nicht geprüft.",refs:["gris"]},
+ {id:"islands",cat:"water",name:"Fünf Inseln und eine Lagune",mini:"Langer Bootsausflug · Île aux Cerfs",duration:"7–8 Std. inkl. Puffer",drive:"Transfer zum Anleger separat",image:"bay",tone:"Der zweite Bootstag",intro:"Viel Wasser, wenig Planung: Die Tour verbindet Inselstopps, einen Schnorchelhalt und ein BBQ. Am besten auf den ruhigsten passenden Tag legen.",warning:"Bei Wind und Wellengang mit dem Anbieter verschieben. Nicht als Delfin- oder Tiersichtungstour einplanen. Den tatsächlichen Treffpunkt und die Abfahrtszeit bestätigen.",stops:[["Blue Bay Public Beach",57.71635,-20.44304,"Morgens","Anbieter-Treffpunkt prüfen und mit etwas Puffer vor Ort sein."],["Île aux Cerfs",57.804,-20.274,"Unterwegs","BBQ-Pause bei der Île aux Cerfs. Der Anbieter plant die Schnorchelhalte je nach Bedingungen bei Blue Bay oder an einem anderen Ort sowie auf dem Rückweg bei der Île aux Aigrettes."]],fees:[["Totof: 5 Islands Tour","EUR",70]],budget:"Veröffentlichter Preis pro Erwachsenem × 2; BBQ laut Anbieter dabei. Hoteltransfer und Extras nicht enthalten.",refs:["long","weather"]},
+ {id:"west",cat:"road",name:"Chamarel und Le Morne",mini:"Wasserfall · sieben Farben · Lagune",duration:"7–8 Std.",drive:"2¾–3¾ Std. Auto total, Schätzung",image:"chamarel",tone:"Der grösste Landschaftswechsel",intro:"Morgens Wasserfall und Vulkanfarben, nachmittags der Blick auf Le Morne. Zwei starke Stopps sind besser als fünf gehetzte.",warning:"Bei tiefen Wolken oder starkem Regen die Höhenrunde verschieben. Le Morne ist hier ein Fotostopp, keine Bergtour.",stops:[["Chamarel 7 Coloured Earth Geopark",57.3731676,-20.4400767,"Am Vormittag","Wasserfall-Aussicht und farbige Dünen. Laut Geopark gehören die Aussichtspunkte zum Eintritt."],["Le Morne Public Beach",57.31341,-20.45316,"Nachmittags","Ab dem öffentlichen Parkplatz zu Fuss zum Strand für die Fotopause. Le Morne ist auch ein Erinnerungsort der Geschichte der Sklaverei."]],fees:[["Chamarel Geopark","MUR",800]],budget:"Nichtresidenten-Tarif für zwei. Kein Ebony-Forest-Ticket, keine Miete, kein Treibstoff und kein Mittagessen eingerechnet.",refs:["cham","morne"]},
+ {id:"south",cat:"road",name:"Der wilde Süden",mini:"Klippen · Souillac · Bel Ombre",duration:"5–7 Std.",drive:"2–2¾ Std. Auto total, Schätzung",tone:"Südwind statt Strandliege",intro:"Bei Gris Gris schlägt der Ozean direkt an die Küste. Danach wird der Tag in Souillac und Bel Ombre gemächlicher.",warning:"Gris Gris ist kein Bade- oder Schnorchelstrand. Auf markierten Wegen bleiben und bei starkem Regen oder Wind die Klippen auslassen.",stops:[["Gris Gris Public Beach",57.53234,-20.52463,"Vormittag","Aussicht von oben. Nur schauen, nicht ins Wasser."],["Souillac",57.516,-20.516,"Mittags","Essenspause im Ort, ohne festen Restauranttermin."],["Bel Ombre",57.413,-20.506,"Nachmittags","Kurzer Halt an der Küste, dann zurück nach Shandrani."]],fees:[],budget:"Kein bezahlter Programmpunkt eingeplant. Mittagessen und Zufahrt separat; Park- und Mietwagenkosten nicht geprüft.",refs:["gris"]},
  {id:"north",cat:"road",name:"Riesenseerosen und Nordküste",mini:"Pamplemousses · Cap Malheureux",duration:"7–8 Std.",drive:"3–4 Std. Auto total, Schätzung",tone:"Die längste Inselrunde",intro:"Zuerst Schatten und Palmen im Botanischen Garten, dann eine kurze Fotopause an der Nordküste. Bewusst ohne zweiten Museumsbesuch.",warning:"Für die längste Strecke einen verkehrsarmen Tag wählen. Die Kirche ist ein aktiver Gottesdienstort; Aussenstopp einplanen.",stops:[["Jardin botanique de Pamplemousses",57.579,-20.104,"Vormittag","Die Gärten und Teiche in Ruhe erkunden, danach in der Gegend essen."],["Notre-Dame Auxiliatrice, Cap Malheureux",57.62228,-19.98653,"Nachmittags","Kleine Fotopause am Ufer mit Blick Richtung Coin de Mire."]],fees:[["Botanischer Garten","MUR",300]],budget:"Veröffentlichter Nichtresidenten-Tarif für zwei. Führung, Mittagessen und Auto extra.",refs:["garden"]},
  {id:"penny",cat:"rain",name:"Port Louis: die Blaue Mauritius",mini:"Briefmarken · Geschichte · Caudan",duration:"5–6 Std.",drive:"2–3 Std. Auto total, Schätzung",tone:"Der Kulturplan für einen Regentag",intro:"Erst das Blue Penny Museum, dann Mittagessen im Caudan. So bleibt der Tag auch bei wechselndem Regen einfach.",warning:"Das Museum nennt Montag bis Samstag 09:30–16:00; sonntags und feiertags geschlossen. Daher nicht für den 1. Mai einplanen. Die Originalmarken werden nur kurz beleuchtet; aktuellen Rhythmus vor Ort prüfen.",stops:[["Blue Penny Museum",57.4975,-20.16091,"Vormittag","Karten, Kunst und die Geschichte der Briefmarken anschauen."],["Caudan Waterfront",57.4981,-20.1605,"Mittags","Essen ganz in der Nähe. Zwischen Teilen des Areals muss man nach draussen."]],fees:[["Blue Penny Museum","MUR",325]],budget:"Veröffentlichter Erwachsenentarif × 2. Parken und Mittagessen separat.",refs:["penny"]},
  {id:"sugar",cat:"rain",name:"Zuckerinsel unter Dach",mini:"L’Aventure du Sucre · Beau Plan",duration:"5–6 Std.",drive:"2½–3¼ Std. Auto total, Schätzung",tone:"Viel Geschichte, wenig Regen",intro:"In der früheren Zuckerfabrik erzählt das Museum die Inselgeschichte über Zucker, Arbeit und Handel. Für einen nassen Tag reicht das als Hauptziel.",warning:"Tagesöffnungszeiten und Ticketoptionen auf der Betreiberseite prüfen; die Preise stammen aus deren veröffentlichtem Standardtarif.",stops:[["L’Aventure du Sucre, Beau Plan",57.57418,-20.09769,"Vormittag","Museum mit Audioguide und Verkostungsangebot laut Betreiber."],["Le Fangourin, Beau Plan",57.5745,-20.09755,"Mittags","Optional am selben Standort essen. Restaurant nicht im Eintritt enthalten."]],fees:[["L’Aventure du Sucre","MUR",1200]],budget:"Veröffentlichter Standardtarif für zwei Erwachsene; keine zusätzlich gebuchte Führung, kein Mittagessen und kein Auto eingerechnet.",refs:["sugar"]},
@@ -165,8 +165,8 @@ const extraPlans=[
     "stops": [
       [
         "Flic en Flac Public Beach",
-        57.3613,
-        -20.2799,
+        57.36464,
+        -20.28107,
         "Vormittag",
         "In der freigegebenen Zone bleiben. Wer nicht ins Wasser mag, geht am Strand spazieren."
       ]
@@ -192,8 +192,8 @@ const extraPlans=[
     "stops": [
       [
         "Trou aux Biches Public Beach",
-        57.543,
-        -20.0408,
+        57.54419,
+        -20.03480,
         "Vormittag",
         "An offenen Abschnitten nach der markierten Badezone fragen; kein Boot gebucht."
       ]
@@ -219,15 +219,15 @@ const extraPlans=[
     "stops": [
       [
         "Péreybère Public Beach",
-        57.5911,
-        -19.9955,
+        57.59076,
+        -19.99375,
         "Vormittag",
         "Nur in der Badezone und nicht zwischen Booten schnorcheln."
       ],
       [
         "Grand Baie Public Beach",
-        57.5829,
-        -20.0108,
+        57.58375,
+        -20.01106,
         "Mittags",
         "An Land bleiben und den Blick auf die Boote geniessen."
       ]
@@ -253,8 +253,8 @@ const extraPlans=[
     "stops": [
       [
         "Belle Mare Public Beach",
-        57.7668,
-        -20.189,
+        57.77521,
+        -20.19112,
         "Vormittag",
         "Tagesbedingungen und markierte Badezone prüfen, danach Strandpause."
       ]
@@ -279,16 +279,16 @@ const extraPlans=[
     "warning": "Nur bei ruhigem Wasser und guter Sicht, nie allein. Bade- und Bootsbereiche sowie Strömung vor Ort abklären. Treffpunkt, Kurs und Preis vorab bestätigen.",
     "stops": [
       [
-        "Grand Baie Public Beach",
-        57.5829,
-        -20.0108,
+        "Ebrahim Tours, Royal Road, Grand Baie",
+        57.5846044,
+        -20.0128327,
         "Früh",
-        "Zum bestätigten Anleger bzw. zum Büro des Anbieters."
+        "Treffpunkt für die Drei-Inseln-Tour (Option 1) ist das Büro von Ebrahim Tours. Uhrzeit mit der Buchungsbestätigung abgleichen."
       ],
       [
         "Îlot Gabriel",
-        57.6671,
-        -19.8991,
+        57.6717,
+        -19.8864,
         "Auf See",
         "Insel als Orientierung, keine Navigationsroute; Crew entscheidet über Schnorchelstopps."
       ]
@@ -315,18 +315,18 @@ const extraPlans=[
     "warning": "Nur bei ruhigem Wasser und guter Sicht, nie allein. Bade- und Bootsbereiche sowie Strömung vor Ort abklären. Vor Buchung klären, ob Landgang und Schnorchelhalt stattfinden; keine Delfin-Interaktion einplanen.",
     "stops": [
       [
-        "Le Morne Anglers Club, Rivière Noire",
-        57.3717,
-        -20.3642,
+        "La Balise Marina, Rivière Noire",
+        57.3765408,
+        -20.365295,
         "Früh",
-        "Anleger und Abfahrtszeit bestätigen."
+        "Die Karte markiert die Marina. Den genauen Steg und die Abfahrtszeit mit der Buchungsbestätigung abgleichen."
       ],
       [
         "Île aux Bénitiers",
-        57.339,
-        -20.4192,
+        57.34346,
+        -20.42113,
         "Auf See",
-        "Insel und Lagune; tatsächliche Route und Zugang bestimmt die Crew."
+        "Der Marker zeigt die Inselmitte zur Orientierung. Landestelle und Route bestimmt die Crew."
       ]
     ],
     "refs": [
@@ -357,17 +357,17 @@ const extraPlans=[
     "stops": [
       [
         "Pétrin Visitor Centre",
-        57.458,
-        -20.4057,
+        57.471777,
+        -20.4084781,
         "Vormittag",
         "Beim Besucherzentrum nach einer kurzen offenen Runde fragen."
       ],
       [
         "Black River Gorges Viewpoint",
-        57.4348,
-        -20.4251,
+        57.42972,
+        -20.42455,
         "Danach",
-        "Fotostopp am Aussichtspunkt, kein Abstieg in die Schlucht."
+        "Die Karte zeigt den Parkplatz. Auf dem ausgeschilderten Weg zum Aussichtspunkt gehen."
       ]
     ],
     "refs": [
@@ -391,8 +391,8 @@ const extraPlans=[
     "stops": [
       [
         "Ebony Forest Reserve Chamarel",
-        57.3731,
-        -20.4386,
+        57.3719464,
+        -20.4371962,
         "Vormittag",
         "Take-a-Hike-Ticket; Strecke und Höhenmeter an die Tagesform anpassen."
       ]
@@ -422,11 +422,11 @@ const extraPlans=[
     "warning": "Geführten Starttermin und Anforderungen beim Anbieter bestätigen; nasse Wege können rutschig sein.",
     "stops": [
       [
-        "La Vallée de Ferney Visitor Centre",
-        57.7167,
-        -20.381,
+        "La Vallée de Ferney, Réception",
+        57.70451,
+        -20.36466,
         "Zum bestätigten Termin",
-        "Geführte Naturtour im Tal, danach Zeit für eine Essenspause einplanen."
+        "An der Réception für die geführte Tour anmelden. Den Treffpunkt auf der Buchung prüfen."
       ]
     ],
     "refs": [
@@ -462,8 +462,8 @@ const extraPlans=[
       ],
       [
         "Belle Mare Public Beach",
-        57.7668,
-        -20.189,
+        57.77521,
+        -20.19112,
         "Nachmittags",
         "Strandspaziergang und Fotozeit einplanen."
       ]
@@ -489,8 +489,8 @@ const extraPlans=[
     "stops": [
       [
         "La Vanille Nature Park",
-        57.5553,
-        -20.4829,
+        57.563272,
+        -20.4992338,
         "Vormittag",
         "Parkbesuch mit Zeitpuffer; vorab Öffnungszeiten ansehen."
       ]
@@ -521,15 +521,15 @@ const extraPlans=[
     "stops": [
       [
         "Central Market, Port Louis",
-        57.5032,
-        -20.1617,
+        57.50270,
+        -20.16059,
         "Vormittag",
         "Markthallen zu Fuss erkunden."
       ],
       [
         "Aapravasi Ghat",
-        57.504,
-        -20.1588,
+        57.50300,
+        -20.15850,
         "Danach",
         "Zum Welterbe zu Fuss; Zeit für die Ausstellung nehmen."
       ]
@@ -556,15 +556,15 @@ const extraPlans=[
     "stops": [
       [
         "Bras d’Eau Visitor Centre",
-        57.7234,
-        -20.1387,
+        57.726859,
+        -20.1456854,
         "Vormittag",
         "Je nach Bedingungen einen Teil des Coq-des-Bois-Wegs gehen."
       ],
       [
         "Poste Lafayette Public Beach",
-        57.7518,
-        -20.1266,
+        57.75695,
+        -20.12817,
         "Nachmittags",
         "Eine Pause an Land mit Aussicht Richtung Meer."
       ]
@@ -590,8 +590,8 @@ const extraPlans=[
     "stops": [
       [
         "Odysseo Oceanarium, Port Louis",
-        57.4898,
-        -20.1653,
+        57.4951185,
+        -20.1593375,
         "Vormittag",
         "Zeit für die Aquarien einplanen, danach Mittagspause im Stadtgebiet."
       ]
@@ -602,9 +602,8 @@ const extraPlans=[
     "tags": "museum aquarium meer regen indoor fische unterwasser",
     "tone": "Ein Tag mit Dach über dem Kopf",
     "drive": "Fahrt ab Shandrani, siehe Karte",
-    "fees": [],
-    "budget": "Der Preis für euer Wunschdatum ist offen; auf der Betreiberseite den Nichtresidenten-Tarif prüfen.",
-    "priceOpen": true
+    "fees": [["Odysseo: Eintritt", "MUR", 1280]],
+    "budget": "Standard-Eintritt für zwei Erwachsene zum Nichtresidenten-Tarif. Audioguide, Zusatzangebote und Fahrt separat."
   },
   {
     "id": "postal",
@@ -617,8 +616,8 @@ const extraPlans=[
     "stops": [
       [
         "Mauritius Postal Museum",
-        57.504,
-        -20.1596,
+        57.50165,
+        -20.15993,
         "Vormittag",
         "Postgeschichte im historischen Gebäude, danach eine Pause am Hafen."
       ]
@@ -629,9 +628,8 @@ const extraPlans=[
     "tags": "museum post briefmarken geschichte regen",
     "tone": "Ein Tag mit Dach über dem Kopf",
     "drive": "Fahrt ab Shandrani, siehe Karte",
-    "fees": [],
-    "budget": "Vor Ort den passenden Nichtresidenten-Tarif prüfen; nicht mit dem Blue Penny Museum verwechseln.",
-    "priceOpen": true
+    "fees": [["Mauritius Postal Museum", "MUR", 225]],
+    "budget": "Eintritt für zwei Erwachsene zum Nichtresidenten-Tarif. Fahrt und Verpflegung separat."
   },
   {
     "id": "dodo",
@@ -644,8 +642,8 @@ const extraPlans=[
     "stops": [
       [
         "Natural History Museum, Port Louis",
-        57.5018,
-        -20.1634,
+        57.50244,
+        -20.16323,
         "Vormittag",
         "Im Mauritius Institute Building gegenüber dem Jardin de la Compagnie."
       ]
@@ -670,10 +668,10 @@ const extraPlans=[
     "stops": [
       [
         "Château de Labourdonnais, Mapou",
-        57.6033,
-        -20.0671,
+        57.6176141,
+        -20.0735467,
         "Vormittag",
-        "Klassischen Besuch statt des reinen Gartentarifs wählen."
+        "Der Marker zeigt die Zufahrt gemäss Betreiberkarte. Für den Hausbesuch das Classic-Visit-Ticket wählen."
       ]
     ],
     "refs": [
@@ -701,9 +699,9 @@ const extraPlans=[
     "warning": "Vorab klären, welche Teile bei Regen besuchbar sind und ob die Produktion am gewünschten Tag läuft.",
     "stops": [
       [
-        "Domaine de Bois Chéri",
-        57.531,
-        -20.4331,
+        "Domaine de Bois Chéri, Teemuseum",
+        57.5258926,
+        -20.426392,
         "Vormittag",
         "Teemuseum oder Führung, anschliessend im Chalet oder Restaurant pausieren."
       ]
@@ -729,8 +727,8 @@ const extraPlans=[
     "stops": [
       [
         "Curious Mauritius, Chamarel",
-        57.3828,
-        -20.4355,
+        57.390268,
+        -20.4386944,
         "Vormittag",
         "Interaktive Illusionen und Fotokulissen, kein Kombiticket mit dem Geopark voraussetzen."
       ]
@@ -741,9 +739,8 @@ const extraPlans=[
     "tags": "illusion fotografie fotos fotostopp museum regen chamarel",
     "tone": "Ein Tag mit Dach über dem Kopf",
     "drive": "Fahrt ab Shandrani, siehe Karte",
-    "fees": [],
-    "budget": "Den Nichtresidenten-Preis für zwei im Buchungsfenster prüfen.",
-    "priceOpen": true
+    "fees": [["Curious Mauritius: Discovery Pass", "MUR", 750]],
+    "budget": "Discovery Pass für zwei Erwachsene zum Nichtresidenten-Tarif. Mittagessen und Fahrt separat."
   },
   {
     "id": "aubin",
@@ -756,10 +753,10 @@ const extraPlans=[
     "stops": [
       [
         "Domaine de Saint Aubin",
-        57.5442,
-        -20.4931,
+        57.54452,
+        -20.50161,
         "Vormittag",
-        "Vanillehaus oder gedeckte Besichtigung vorab klären; Mittagessen optional."
+        "Der Marker zeigt das Gutshaus der Domaine. Beim Betreiber abklären, wann das Vanillehaus zugänglich ist."
       ]
     ],
     "refs": [
@@ -791,9 +788,10 @@ const tags={
 const fold=(s)=>String(s).toLowerCase().replace(/ae/g,"ä").replace(/oe/g,"ö").replace(/ue/g,"ü").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const aliases={bootstour:"boot",bootstouren:"boot",bootstagesausflug:"bootsausflug",bootsausfluge:"bootsausflug",bootfahren:"boot",boote:"boot",museen:"museum",museums:"museum",wasserfalle:"wasserfall",fotostopps:"fotostopp",fotografie:"fotos",schnorchel:"schnorcheln",regentag:"regen",regentage:"regen"};
 function matchesPlan(p,query){
- const words=fold(query).split(" ").filter(Boolean);
- const idx=fold([p.name,p.mini,p.tone,p.stops.map(x=>x[0]).join(" "),(p.tags||tags[p.id]||"")].join(" ")).split(" ");
- return words.every(w=>{const key=aliases[w]||w;return idx.some(t=>t===key||(key.length>=3&&t.startsWith(key)));});
+ const canonical=word=>Object.hasOwn(aliases,word)?aliases[word]:word;
+ const words=fold(query).split(" ").filter(Boolean).map(canonical);
+ const idx=fold([p.name,p.mini,p.tone,p.stops.map(x=>x[0]).join(" "),(p.tags||tags[p.id]||"")].join(" ")).split(" ").map(canonical);
+ return words.every(key=>idx.some(t=>t===key||(key.length>=3&&t.startsWith(key))));
 }
 const kmDecimal=new Intl.NumberFormat("de-CH",{minimumFractionDigits:1,maximumFractionDigits:1});
 function routeKilometers(total,progress){
@@ -803,27 +801,45 @@ function routeKilometers(total,progress){
 if(typeof module!=="undefined") module.exports={plans,base,source,categories,amountCHF,budgetFor,matchesPlan,routeKilometers};
 if(typeof document!=="undefined") {
 const $=(s)=>document.querySelector(s), cards=$("#cards"), detail=$("#detail"), savedBtn=$("#saved"), filters=[...document.querySelectorAll("[data-cat]")];
-let favorite=new Set(), active=null, routeExample=false, category="all", onlySaved=false, outline=[], query="", showAll=false;
+let favorite=new Set(), active=null, routeExample=false, category="all", onlySaved=false, query="", showAll=false;
 const searchInput=$("#find-plan"), clearFind=$("#clear-find"), menu=$("#plan-menu"), more=$("#show-more");
+const favoriteKey="mu-favs-v1";
+const planIds=new Set(plans.map(p=>p.id));
 let localAllowed=true;
-try { favorite=new Set(JSON.parse(localStorage.getItem("mu-favs-v1")||"[]")); } catch {localAllowed=false;}
+function readFavorites(){
+ const raw=localStorage.getItem(favoriteKey);
+ let stored;
+ try{stored=JSON.parse(raw);}catch{return new Set();}
+ return new Set(Array.isArray(stored)?stored.filter(id=>planIds.has(id)):[]);
+}
+try{favorite=readFavorites();}catch{localAllowed=false;}
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=(n,c)=>new Intl.NumberFormat("de-CH",{style:"currency",currency:c,maximumFractionDigits:0}).format(n);
 
-const mapUrl=(s)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s[0]+ (s[0].includes("Mauritius")?"":" Mauritius"));
+const mapUrl=(s)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s[2]+","+s[1]);
 const ext=' target="_blank" rel="noopener noreferrer"';
 for(const [cat,label] of Object.entries(categories)){
  const group=document.createElement("optgroup");group.label=label+" (10)";
  plans.filter(x=>x.cat===cat).forEach(p=>{const option=new Option(p.name,p.id);group.append(option);});
  menu.append(group);
 }
-const photoFor=(p)=>highlightPhotos[tripPhotoStop[p.id]]||p.stops.map(s=>highlightPhotos[s[0]]).find(Boolean);
+// Editorial texts and credits load separately from the core itinerary catalogue.
+const stopPhotos=typeof highlightPhotos==="undefined"?{}:highlightPhotos;
+const preferredPhotos=typeof tripPhotoStop==="undefined"?{}:tripPhotoStop;
+const extraNotes=typeof tripNotes==="undefined"?{}:tripNotes;
+const titlePhoto=typeof heroPhoto==="undefined"?null:heroPhoto;
+const photoFor=(p)=>stopPhotos[preferredPhotos[p.id]]||p.stops.map(s=>stopPhotos[s[0]]).find(Boolean);
 const photoCredit=(photo)=>photo[6]==="illustration"?'<strong>KI-Illustration · keine Ortsaufnahme.</strong> '+esc(photo[1])+' · <a href="'+esc(photo[4])+'"'+ext+'>Zum Hintergrund</a>':esc(photo[1])+' · <a href="'+esc(photo[4])+'"'+ext+'>'+esc(photo[2])+'</a> · '+(photo[5]?'<a href="'+esc(photo[5])+'"'+ext+'>'+esc(photo[3])+'</a>':esc(photo[3]))+' · verkleinert';
 const heroCredit=$("#hero-photo-credit");
-heroCredit.textContent=heroPhoto ? heroPhoto[1]+' · Bildnachweis' : 'Blue Bay · Bildnachweis';
 const creditsBox=$("#photo-credits");
-heroCredit.addEventListener("click",()=>{creditsBox.open=true;});
-$("#photo-credit-list").innerHTML=[heroPhoto,...Object.values(highlightPhotos)].filter(Boolean).map(photo=>'<li>'+photoCredit(photo)+'</li>').join("");
+if(titlePhoto){
+ heroCredit.textContent=titlePhoto[1]+' · Bildnachweis';
+ heroCredit.href="#photo-credits";
+ heroCredit.addEventListener("click",()=>{creditsBox.open=true;});
+}
+const credits=[titlePhoto,...Object.values(stopPhotos)].filter(Boolean);
+creditsBox.hidden=credits.length===0;
+$("#photo-credit-list").innerHTML=credits.map(photo=>'<li>'+photoCredit(photo)+'</li>').join("");
 const categoryIndex={water:"01",road:"02",rain:"03"};
 function cardHtml(p){
  const photo=photoFor(p);
@@ -845,8 +861,9 @@ function showCards(){
  const teaser=limit<shown.length;
  more.hidden=!teaser;
  if(teaser)$("#count").textContent=shown.length+" Tagespläne · "+limit+" auf einen Blick";
- menu.value=active||"";
- cards.innerHTML=shown.length?shown.slice(0,limit).map(cardHtml).join(""):'<div class="empty"><strong>'+ (query?'Keine passenden Ausflüge':'Noch keine passenden Merkpunkte')+'</strong><p>'+(query?'Versuch es mit «Boot», «Wasserfall» oder einem Ortsnamen.':'Über «Ausflüge» findest du alle 30 Ideen. Speichern kannst du sie im jeweiligen Ausflug.')+'</p></div>';
+ menu.value="";
+ const emptySaved=onlySaved&&!favorite.size;
+ cards.innerHTML=shown.length?shown.slice(0,limit).map(cardHtml).join(""):'<div class="empty"><strong>'+(emptySaved?'Eure Merkliste ist noch leer':'Keine passenden Ausflüge')+'</strong><p>'+(emptySaved?'Öffne einen Ausflug und tippe auf «Merken».':'Ändere die Kategorie oder den Suchbegriff.')+'</p></div>';
 }
 const places=[
  ["Port Louis",57.503,-20.169],["Mahébourg",57.703,-20.409],
@@ -857,7 +874,7 @@ const places=[
  ["Flic en Flac",57.371,-20.280],["Flacq",57.721,-20.190],
  ["Goodlands",57.646,-20.038],["Flughafen MRU",57.677,-20.432]
 ];
-let routeData={}, zoom=false;
+let outline=null, routeData=null, zoom=false;
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const routePreview={id:null,position:0,playing:false,visible:false,frame:0,time:null};
 const previewMs=12000;
@@ -904,12 +921,15 @@ function bindRoutePreview(){
  reset.addEventListener("click",()=>{resetRoute(routePreview.id);syncRoutePreview();});
  syncRoutePreview();
 }
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden && routePreview.playing){pauseRoute();syncRoutePreview();}
+});
 motion.addEventListener("change",()=>{if(motion.matches)pauseRoute();syncRoutePreview();});
 function mapHtml(p){
  const coords=(x,y)=>[(x-57.23)*645+20,(-19.865-y)*685+12];
- const pts=[base,...p.stops], route=routeData[p.id];
+ const pts=[base,...p.stops], route=routeData?.[p.id];
  const toStr=(i)=>coords(i[1],i[2]).map(v=>v.toFixed(1)).join(",");
- const poly=outline.map(i=>coords(...i).map(v=>v.toFixed(1)).join(",")).join(" ");
+ const poly=(outline||[]).map(i=>coords(...i).map(v=>v.toFixed(1)).join(",")).join(" ");
  const path=(route?.line||[]).map(i=>coords(...i).map(v=>v.toFixed(1)).join(",")).join(" ");
  const box=zoom?(()=>{const q=pts.map(i=>coords(i[1],i[2])).concat((route?.line||[]).map(i=>coords(...i))); const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]), l=Math.min(...xs), u=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
  const w=Math.min(425,Math.max(108,u-l+64)),h=Math.min(485,Math.max(96,b-t+60));return [Math.max(0,Math.min(425-w,(l+u-w)/2)),Math.max(0,Math.min(485-h,(t+b-h)/2)),w,h];})():[0,0,425,485];
@@ -921,22 +941,64 @@ function mapHtml(p){
  const labels=places.map(([name,lon,lat])=>{const [x,y]=coords(lon,lat);if(groups.some(g=>Math.hypot(x-g.xy[0],y-g.xy[1])<14*factor))return "";
  return '<g transform="translate('+x+' '+y+') scale('+factor+')"><circle r="2" fill="#52658b"/><text x="4" y="-3" fill="#273d6a" font-size="12" font-weight="650" stroke="#f6f7ed" stroke-width="2.6" paint-order="stroke">'+esc(name)+'</text></g>';}).join("");
  const start=coords(...p.stops[0].slice(1,3)),end=coords(...p.stops.at(-1).slice(1,3));
- const boat=(p.id==="islands"||p.boat)?'<path d="M '+start.join(" ")+' Q '+(Math.max(start[0],end[0])+42)+' '+((start[1]+end[1])/2+18)+' '+end.join(" ")+'" fill="none" stroke="#7b367d" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>':"";
+ const boatTrip=p.id==="islands"||p.boat;
+ // The northern tour starts at the operator's office. Its embarkation point is unspecified.
+ const controlX=p.id==="benitiers"?Math.min(start[0],end[0])-42:Math.max(start[0],end[0])+42;
+ const boat=boatTrip&&p.id!=="gabriel"?'<path d="M '+start.join(" ")+' Q '+controlX+' '+((start[1]+end[1])/2+18)+' '+end.join(" ")+'" fill="none" stroke="#7b367d" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>':"";
  const width=path?' stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"':'';
- const replay=path?'<div class="route-preview" role="group" aria-label="Interaktive Strassenvorschau"><div class="route-metric"><div><span class="route-kicker">Streckenvorschau</span><strong id="route-km" data-total="'+route.km+'">0.0</strong> <span class="route-total">/ ca. '+route.km+' km</span></div><span id="route-percent" aria-hidden="true">0 %</span></div><label class="visually-hidden" for="route-position">Streckenfortschritt</label><input id="route-position" type="range" min="0" max="100" step="1" value="0"><div class="route-actions"><button id="route-play" type="button">Route abspielen</button><button id="route-reset" type="button">Zurücksetzen</button></div><p>Ab Shandrani und zurück. '+(boat?'Gezeigt wird nur die Strassenfahrt bis zum Boot und zurück. ':'')+'Die Vorschau zeigt die Reihenfolge, nicht das Fahrtempo.</p></div>':"";
+ const replay=path?'<div class="route-preview" role="group" aria-label="Interaktive Strassenvorschau"><div class="route-metric"><div><span class="route-kicker">Streckenvorschau</span><strong id="route-km" data-total="'+route.km+'">0.0</strong> <span class="route-total">/ ca. '+route.km+' km</span></div><span id="route-percent" aria-hidden="true">0 %</span></div><label class="visually-hidden" for="route-position">Streckenfortschritt</label><input id="route-position" type="range" min="0" max="100" step="1" value="0"><div class="route-actions"><button id="route-play" type="button">Route abspielen</button><button id="route-reset" type="button">Zurücksetzen</button></div><p>Ab Shandrani und zurück. '+(boatTrip?'Gezeigt wird nur die Strassenfahrt zum Treffpunkt und zurück. ':'')+'Die Vorschau zeigt die Reihenfolge, nicht das Fahrtempo.</p></div>':"";
  const highlight=path?'<polyline id="route-line" points="'+path+'" pathLength="1000" stroke="#bb3d13" stroke-width="'+(4.5*factor)+'" stroke-linecap="round" stroke-linejoin="round" fill="none" visibility="hidden"/><circle id="route-dot" r="'+(6*factor)+'" fill="#bb3d13" stroke="#fff" stroke-width="'+(2*factor)+'" visibility="hidden"/>':"";
- return '<div class="map-tools"><button id="mapzoom" type="button" aria-pressed="'+zoom+'">'+(zoom?'Ganze Insel':'Route vergrössern')+'</button></div><svg viewBox="'+box.join(" ")+'" role="img" aria-label="Mauritius, Lagekarte für '+esc(p.name)+'"><rect x="0" y="0" width="425" height="485" fill="#dfedf9"/><polygon points="'+poly+'" fill="#fff7df" stroke="#9e8d70" stroke-width="1.2"/>'+(path?'<polyline points="'+path+'" stroke="#fff" stroke-width="6" fill="none"'+width+'/><polyline points="'+path+'" stroke="#2456db" stroke-width="3.5" fill="none"'+width+'/>':"")+boat+labels+highlight+markers+'</svg>'+replay+'<p><strong>H</strong> Shandrani, <strong>'+(p.stops.length===1?"1":"1–"+p.stops.length)+'</strong> Stopps wie im Tagesablauf.</p>'+(route?'<p><span class="swatch"></span> <strong>ca. '+route.km+' km Strasse</strong> inkl. Rückfahrt'+((p.id==="islands"||p.boat)?' · nur Transfer zum Boot':'')+'. '+(route.via?.length?'Über '+esc(route.via.join(', '))+'.':'')+'</p>':'')+(boat?'<p><span class="swatch boat"></span> Bootsetappe nur schematisch; den Kurs bestimmt die Crew.</p>':'')+'<p>Orientierung, keine Live-Navigation. <a href="https://www.openstreetmap.org/copyright"'+ext+'>© OpenStreetMap-Mitwirkende</a> · OSRM</p>';
+ const status=[];
+ if(!outline)status.push("Die Inselkontur wird geladen.");
+ else if(!outline.length)status.push("Die Inselkontur ist nicht verfügbar.");
+ if(p.id!=="hotel" && !route)status.push(routeData?"Die Strassenvorschau ist für diesen Ausflug nicht verfügbar.":"Die Strassenvorschau wird geladen.");
+ const notice=status.length?'<p role="status">'+status.join(" ")+'</p>':"";
+ return notice+'<div class="map-tools"><button id="mapzoom" type="button" aria-pressed="'+zoom+'">'+(zoom?'Ganze Insel':'Route vergrössern')+'</button></div><svg viewBox="'+box.join(" ")+'" role="img" aria-label="Mauritius, Lagekarte für '+esc(p.name)+'"><rect x="0" y="0" width="425" height="485" fill="#dfedf9"/><polygon points="'+poly+'" fill="#fff7df" stroke="#9e8d70" stroke-width="1.2"/>'+(path?'<polyline points="'+path+'" stroke="#fff" stroke-width="6" fill="none"'+width+'/><polyline points="'+path+'" stroke="#2456db" stroke-width="3.5" fill="none"'+width+'/>':"")+boat+labels+highlight+markers+'</svg>'+replay+'<p><strong>H</strong> Shandrani, <strong>'+(p.stops.length===1?"1":"1–"+p.stops.length)+'</strong> Stopps wie im Tagesablauf.</p>'+(route?'<p><span class="swatch"></span> <strong>ca. '+route.km+' km Strasse</strong> inkl. Rückfahrt'+(boatTrip?' · nur Transfer zum Treffpunkt':'')+'. '+(route.via?.length?'Über '+esc(route.via.join(', '))+'.':'')+'</p>':'')+(boat?'<p><span class="swatch boat"></span> Die Bootsetappe ist schematisch. Den Kurs bestimmt die Crew.</p>':boatTrip?'<p>Die Karte markiert das Büro als Treffpunkt und die Insel. Den Einstieg ins Boot vor Ort bestätigen.</p>':'')+'<p>Orientierung, keine Live-Navigation. <a href="https://www.openstreetmap.org/copyright"'+ext+'>© OpenStreetMap-Mitwirkende</a> · OSRM</p>';
 }
 function updateMap(p){
- const draw=$("#mapdraw");if(!draw)return;const rr=routeData[p.id];if(rr?.minutes && p.drive.startsWith("Fahrt ab")){const lo=Math.ceil(rr.minutes/5)*5;$("#drive-text").textContent="Ca. "+lo+"–"+(lo+20)+" Min. Auto total, Schätzung";}draw.innerHTML=mapHtml(p);
+ const draw=$("#mapdraw");if(!draw)return;
+ const focusedId=draw.contains(document.activeElement)?document.activeElement.id:"";
+ const rr=routeData?.[p.id];if(rr?.minutes && p.drive.startsWith("Fahrt ab")){const lo=Math.ceil(rr.minutes/5)*5;$("#drive-text").textContent="Ca. "+lo+"–"+(lo+20)+" Min. Auto total, Schätzung";}draw.innerHTML=mapHtml(p);
  if(routePreview.id!==p.id)resetRoute(p.id);
  bindRoutePreview();
- $("#mapzoom").addEventListener("click",()=>{zoom=!zoom;updateMap(p);$("#mapzoom").focus();});
+ $("#mapzoom").addEventListener("click",()=>{zoom=!zoom;updateMap(p);});
+ if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
+}
+let currentEntry=null;
+function rememberView(tab){
+ const next={tab,active,routeExample,category,query,onlySaved,showAll};
+ const changedPage=currentEntry&&(currentEntry.tab!==tab||(tab==="route"&&currentEntry.active!==active));
+ const changedFilters=currentEntry&&(currentEntry.category!==category||currentEntry.query!==query||currentEntry.showAll!==showAll);
+ try{
+  if(changedPage)history.pushState({planner:next},"");
+  else if(!currentEntry||changedFilters)history.replaceState({planner:next},"");
+ }catch(error){
+  // Browsers may rate-limit history updates during rapid typing.
+  if(error.name!=="SecurityError")throw error;
+ }
+ currentEntry=next;
+}
+function restoreView(entry,move){
+ currentEntry=entry;
+ ({category,query,onlySaved,showAll}=entry);
+ searchInput.value=query;
+ if(entry.tab==="route")renderDetail(entry.active,move,entry.routeExample);
+ else{active=entry.active;routeExample=entry.routeExample;showCards();openView(entry.tab,move);}
+}
+function updateFavoriteControls(){
+ const count=$("#nav-saved-num");count.hidden=!favorite.size;count.textContent=String(favorite.size);
+ const mark=$("#mark");
+ if(mark){
+  const saved=favorite.has(active);
+  mark.setAttribute("aria-pressed",saved);
+  mark.textContent=saved?"♥ Gemerkt":"♡ Merken";
+ }
 }
 function openView(view,move=false){
  const isRoute=view==="route"&&!!active;
  $("#chooser").hidden=isRoute;
- $("#welcome").hidden=isRoute;
+ $("#welcome").hidden=isRoute||onlySaved;
+ $("#question").textContent=onlySaved?"Eure Merkliste":"Worauf habt ihr Lust?";
  $("#travel-notes").hidden=isRoute;
  detail.hidden=!isRoute;
  const tab=isRoute?"route":onlySaved?"saved":"discover";
@@ -944,21 +1006,23 @@ function openView(view,move=false){
   const b=$("#nav-"+k);
   if(k===tab)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
  }
- const count=$("#nav-saved-num");count.hidden=!favorite.size;count.textContent=String(favorite.size);
+ updateFavoriteControls();
+ rememberView(tab);
  if(!isRoute)pauseRoute();
  if(move){
   const target=isRoute?$("#dtitle"):$("#question");
   target.setAttribute("tabindex","-1");target.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:"instant"});
+  if(isRoute)window.scrollTo({top:0,behavior:"instant"});
+  else $("#chooser").scrollIntoView({block:"start",behavior:"instant"});
  }
 }
 function stopDetails(s,i){
- const photo=highlightPhotos[s[0]];
+ const photo=stopPhotos[s[0]];
  const pic=photo?'<figure class="stop-photo"><img loading="lazy" decoding="async" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+photoCredit(photo)+'</figcaption></figure>':"";
- return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+ext+'>In Google Maps öffnen</a></div></details></li>';
+ return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+ext+'>Kartenpunkt in Google Maps öffnen</a></div></details></li>';
 }
 function tripReadMore(p){
- const e=tripNotes[p.id];
+ const e=extraNotes[p.id];
  return e?'<section class="trip-extra" aria-label="Mehr zum Ausflug"><div><h3>Was euch erwartet</h3><p>'+esc(e[0])+'</p></div><div><h3>So würde ich den Tag planen</h3><p>'+esc(e[1])+'</p></div></section>':"";
 }
 function renderDetail(id,scroll=false,isExample=false){
@@ -971,13 +1035,35 @@ function renderDetail(id,scroll=false,isExample=false){
  routeTrip.addEventListener("change",()=>{renderDetail(routeTrip.value);focusSection($("#route-heading"));});
  $("#jump-map").addEventListener("click",()=>focusSection($("#route-heading")));
  $("#jump-stops").addEventListener("click",()=>focusSection($("#stops-heading")));
- $("#mark").addEventListener("click",()=>{
-  if(favorite.has(id)) favorite.delete(id);else favorite.add(id);
-  try{localStorage.setItem("mu-favs-v1",JSON.stringify([...favorite]));}catch{localAllowed=false;}
-  renderDetail(id,false,routeExample);$("#mark").focus();if(!localAllowed)$("#mark-note").textContent="Merkliste nur bis zum Schliessen dieser Seite verfügbar.";
- });
+ $("#mark").addEventListener("click",()=>toggleFavorite(id));
  updateMap(p);showCards();openView("route",scroll);
 }
+async function toggleFavorite(id){
+ const save=!favorite.has(id);
+ function apply(){
+  if(localAllowed){
+   try{favorite=readFavorites();}catch{localAllowed=false;}
+  }
+  if(save)favorite.add(id);else favorite.delete(id);
+  if(localAllowed){
+   try{localStorage.setItem(favoriteKey,JSON.stringify([...favorite]));}catch{localAllowed=false;}
+  }
+  showCards();updateFavoriteControls();
+  if(!localAllowed)$("#mark-note").textContent="Merkliste nur bis zum Schliessen dieser Seite verfügbar.";
+ }
+ if(localAllowed&&navigator.locks){
+  try{await navigator.locks.request(favoriteKey,apply);return;}catch{}
+ }
+ apply();
+}
+window.addEventListener("storage",event=>{
+ if(!localAllowed||(event.key!==favoriteKey&&event.key!==null))return;
+ try{favorite=readFavorites();}catch{localAllowed=false;return;}
+ showCards();updateFavoriteControls();
+});
+window.addEventListener("popstate",event=>{
+ if(event.state?.planner)restoreView(event.state.planner,true);
+});
 function applyFilter(){showAll=false;showCards();openView("discover");}
 function focusSection(target,section=target){
  target.focus({preventScroll:true});
@@ -986,19 +1072,41 @@ function focusSection(target,section=target){
 $("#nav-discover").addEventListener("click",()=>{onlySaved=false;showCards();openView("discover",true);});
 $("#nav-route").addEventListener("click",()=>{
  if(!active)renderDetail("west",false,true);
+ else if($("#route-trip")?.value!==active)renderDetail(active,false,routeExample);
  else{openView("route");syncRoutePreview();}
  focusSection($("#route-heading"));
 });
 $("#nav-saved").addEventListener("click",()=>{onlySaved=true;category="all";query="";searchInput.value="";showAll=true;showCards();openView("saved",true);});
-menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);else{resetRoute();active=null;applyFilter();}});
-more.addEventListener("click",()=>{showAll=true;showCards();const newlyVisible=cards.querySelector("button:nth-child(10)");if(newlyVisible)newlyVisible.focus();});
+menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);});
+more.addEventListener("click",()=>{showAll=true;showCards();rememberView("discover");const newlyVisible=cards.querySelector("button:nth-child(10)");if(newlyVisible)newlyVisible.focus();});
 filters.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;applyFilter();}));
 savedBtn.addEventListener("click",()=>{onlySaved=!onlySaved;applyFilter();});
 searchInput.addEventListener("input",()=>{query=searchInput.value.trim();applyFilter();});
 clearFind.addEventListener("click",()=>{query="";searchInput.value="";applyFilter();searchInput.focus();});
-document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{category="all";onlySaved=false;query=b.dataset.search;searchInput.value=query;applyFilter();}));
+document.querySelectorAll("[data-search]").forEach(b=>b.addEventListener("click",()=>{query=b.dataset.search;searchInput.value=query;applyFilter();}));
 cards.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)renderDetail(b.dataset.id,true);});
-showCards();openView("discover");
-const getJSON=(path)=>fetch(path).then(r=>{if(!r.ok)throw Error(path);return r.json();});
-Promise.allSettled([getJSON("island.json"),getJSON("routes.json")]).then(([o,d])=>{if(o.status==="fulfilled")outline=o.value;if(d.status==="fulfilled")routeData=d.value;if(active)updateMap(plans.find(x=>x.id===active));});
+if(history.state?.planner)restoreView(history.state.planner,false);
+else{showCards();openView("discover");}
+function hasCoordinates(points,minLength){
+ return Array.isArray(points)&&points.length>=minLength&&points.every(point=>
+  Array.isArray(point)&&point.length===2&&point.every(Number.isFinite));
+}
+async function loadMapFile(path,apply){
+ let data=null;
+ try{
+  const response=await fetch(path,{cache:"no-cache"});
+  if(response.ok)data=await response.json();
+ }catch{ /* The remaining map layers stay usable. */ }
+ apply(data);
+ if(active)updateMap(plans.find(p=>p.id===active));
+}
+loadMapFile("island.json",data=>{outline=hasCoordinates(data,3)?data:[];});
+loadMapFile("routes.json",data=>{
+ routeData={};
+ for(const [id,route] of Object.entries(data||{})){
+  if(hasCoordinates(route?.line,2)&&Number.isFinite(route.km)&&route.km>0){
+   routeData[id]={...route,via:Array.isArray(route.via)?route.via:[]};
+  }
+ }
+});
 }
