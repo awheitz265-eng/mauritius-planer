@@ -1,8 +1,8 @@
 # Ausbauplan für den Mauritius-Tagesplaner
 
-Der Planer bietet 30 Ausflugsideen ab Shandrani. Suche und Merkliste helfen bei der Auswahl, die Karten zeigen 29 vorberechnete Rundfahrten. Für die Reise fehlen eine Zuordnung zu konkreten Tagen, ein verlässlich offline verfügbarer Plan und ein direkter Vergleich ähnlicher Ausflüge.
+Der Planer bietet 30 Ausflugsideen ab Shandrani. Suche und Merkliste helfen bei der Auswahl, die Karten zeigen 29 vorberechnete Rundfahrten. Die Tagesplanung und der Offline-Download sind umgesetzt. Der direkte Vergleich ähnlicher Ausflüge bleibt als dritter Vorschlag offen.
 
-## 1. Meine Reisetage
+## 1. Meine Reisetage · umgesetzt
 
 **Ziel.** Aus der Merkliste wird ein Tagesprogramm, das sich bei Wetterwechsel rasch anpassen lässt.
 
@@ -10,7 +10,7 @@ Der Planer bietet 30 Ausflugsideen ab Shandrani. Suche und Merkliste helfen bei 
 
 **Abnahme.** Einen Bootsausflug und einen Museumsbesuch für denselben Tag einplanen, zur Regenalternative wechseln und den Bootsausflug verschieben. Nach dem Neuladen stimmen Datum und Auswahl. Ein belegter Tag behält seine Auswahl, wenn der Tausch abgebrochen wird.
 
-## 2. Reise offline mitnehmen
+## 2. Reise offline mitnehmen · umgesetzt
 
 **Ziel.** Am Morgen im Hotel laden und später unterwegs auf Tagesablauf, Treffpunkte und Karten zugreifen.
 
@@ -18,17 +18,13 @@ Der Planer bietet 30 Ausflugsideen ab Shandrani. Suche und Merkliste helfen bei 
 
 **Abnahme.** Das Paket über HTTPS laden, Browser schliessen, Flugmodus aktivieren und den Planer über die gespeicherte Startadresse erneut öffnen. Ein gemerkter Ausflug, seine Fotos und die Routenvorschau sind verfügbar. Ein unterbrochenes Update lässt die vorherige Version nutzbar. Getrennt auf Android/Chrome und iPad/Safari prüfen.
 
-## 3. Ausflüge vergleichen
+## 3. Ausflüge vergleichen · geplant
 
 **Ziel.** Zum Beispiel vor der Wahl zwischen Glasbodenboot, Nordkatamaran und Bénitiers sehen, wie viel Zeit für die Anfahrt bleibt und welche Ausgaben anfallen.
 
 **Umsetzung.** Zwei oder drei gemerkte Ausflüge nebeneinanderstellen. Auf dem Handy die Werte je Merkmal untereinander vergleichen. Dauer des Ausflugs, geschätzte Autofahrt, Strassenkilometer ab/bis Hotel, bekannte Kosten für zwei und enthaltene Leistungen aus den vorhandenen Daten übernehmen. «Preis offen», «Keine Tickets eingeplant» und «Kein Auto» als eigene Angaben behandeln. Bei Bootstouren gilt die Kilometerangabe für den Strassentransfer.
 
 **Abnahme.** Einen Ausflug mit veröffentlichtem Eintritt, eine Tour mit offenem Preis und den Hoteltag vergleichen. Kein unbekannter Preis erscheint als CHF 0. Ein Transfer mit Zusatzkosten bleibt erkennbar. Eine Änderung am Ausflugsdatensatz ist im Vergleich ohne zweite Datenpflege sichtbar.
-
-## Reihenfolge
-
-Zuerst die Tagesplanung umsetzen und mit einer bestehenden Merkliste testen. Danach den Offline-Neustart mit den gespeicherten Reisetagen prüfen. Der Vergleich kann unabhängig davon auf den geprüften Katalog- und Preisangaben aufbauen.
 
 ## Was vor dem Ausbau geprüft wurde
 

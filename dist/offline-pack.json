@@ -1,0 +1,140 @@
+{
+  "version": "0eef91132ca41c60058dffd3049915fb32ba4fe3d1aa8e15cb1af41417e0b68d",
+  "files": [
+    {
+      "path": "app-shell.css",
+      "bytes": 13582,
+      "integrity": "sha256-kaO7yKuuNwCDR1Iqi7mgDJk0aQ2H7YNPxnnmHW+mQhc="
+    },
+    {
+      "path": "app.js",
+      "bytes": 65160,
+      "integrity": "sha256-WTIP3apzaFuP1PWHgJDOb9t3HU9Ux/6i6pgtpqNkjfw="
+    },
+    {
+      "path": "bay.webp",
+      "bytes": 206618,
+      "integrity": "sha256-8wUUJZXIlu3guAPnOOGiBgEtVUtwUKy664qbaw7lD6E="
+    },
+    {
+      "path": "chamarel.webp",
+      "bytes": 349226,
+      "integrity": "sha256-H+6noA1okKbR02N2uAtl9qnn8zP9UJcdTLyMsLchQzU="
+    },
+    {
+      "path": "highlights/cape.webp",
+      "bytes": 52034,
+      "integrity": "sha256-YYwJce8Yi8Qh00hVqAphnqcuICVNI1oo/0TzUk5H4Es="
+    },
+    {
+      "path": "highlights/caudan.webp",
+      "bytes": 78524,
+      "integrity": "sha256-7/saN977hbRoVZhrftYwPiTfHKofw4U9+ei1b3Dm3AQ="
+    },
+    {
+      "path": "highlights/cerfs.webp",
+      "bytes": 93118,
+      "integrity": "sha256-YJpODdt7v0Oj4Z9lbb2WARXXUk3mjLBoBJ8taqYTl7g="
+    },
+    {
+      "path": "highlights/flic.webp",
+      "bytes": 27048,
+      "integrity": "sha256-U3BdwX8/L4K2BoJV4/k4RyY74Vmu17oQaUPSefCSTlc="
+    },
+    {
+      "path": "highlights/ghat.webp",
+      "bytes": 43598,
+      "integrity": "sha256-ITUL1IsHCHA5AAkTBvdml6jm2yS80S2cyyPFySifBVQ="
+    },
+    {
+      "path": "highlights/glass-illustration.webp",
+      "bytes": 85054,
+      "integrity": "sha256-VVDwOray5iHrcZAowyIGxtUd6xlCIKURQCRcXN7yDuk="
+    },
+    {
+      "path": "highlights/gorges.webp",
+      "bytes": 42014,
+      "integrity": "sha256-nw+dKAk/r6mGYov6e50XfY/QTJsq5m9TA3XnMMvR4DA="
+    },
+    {
+      "path": "highlights/gris.webp",
+      "bytes": 33698,
+      "integrity": "sha256-LTqd+/Qk3Jly3Ak0nG1h227QLUa4UjzCcdQDddbApDo="
+    },
+    {
+      "path": "highlights/hero.webp",
+      "bytes": 281426,
+      "integrity": "sha256-nl3qojtic5O5qjSBNQ3+gGNkskPOApv15rYHZK0vuAc="
+    },
+    {
+      "path": "highlights/lilies.webp",
+      "bytes": 92208,
+      "integrity": "sha256-iQB6FHvd0Kl76BQXEegNJNE/akz5Ie9N/XiKUs5W4PA="
+    },
+    {
+      "path": "icons/kompass-192.png",
+      "bytes": 11902,
+      "integrity": "sha256-aIxUqKoySAy5znxVU9snRRVoexSs6tnm9DLzjK/FQPY="
+    },
+    {
+      "path": "icons/kompass-512.png",
+      "bytes": 28082,
+      "integrity": "sha256-fTEUG8uhdJXUOjNx6Q8HIWPAoBDRap/N7el201Qb27E="
+    },
+    {
+      "path": "index.html",
+      "bytes": 10711,
+      "integrity": "sha256-Oqq2kXyNt2kjnWzY1/uI37gfYUxs8Oo3P92ayi6kfNo="
+    },
+    {
+      "path": "island.json",
+      "bytes": 2063,
+      "integrity": "sha256-VqOIjlt35hf7XT0m1jhexin5JH6+MY08qy8v2Sq8a8g="
+    },
+    {
+      "path": "lagoon.css",
+      "bytes": 4522,
+      "integrity": "sha256-FNM5hL6MSLZCDClVrSYkgLgjjBzh/V5GMYbkswU7FtM="
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 521,
+      "integrity": "sha256-YoKaQJTI/qn80QUpOgx6VjPdh4ae3qeHELsHgHbZJrQ="
+    },
+    {
+      "path": "morne.webp",
+      "bytes": 188702,
+      "integrity": "sha256-f4GsYX+jd0gXJPXWU0c86OVAzLF8oLeRyDb8Z01Rt4k="
+    },
+    {
+      "path": "offline.js",
+      "bytes": 6350,
+      "integrity": "sha256-z/vcXMPk0utVccOHmg+hHDhhErymfDKDEYIaTjHQ0Bs="
+    },
+    {
+      "path": "reisetage.css",
+      "bytes": 6365,
+      "integrity": "sha256-Kn7OiQyNKcc+ubZlntj2x6y17IrX4vXQMLtxZ+GdDwI="
+    },
+    {
+      "path": "reisetage.js",
+      "bytes": 20313,
+      "integrity": "sha256-tCd19ogpePxi2Oqc2m+sFZXZJ+PQpZBP6y54rcVAB/A="
+    },
+    {
+      "path": "routes.json",
+      "bytes": 53530,
+      "integrity": "sha256-LmFKqBrGQuNZ9uTiRukj/eDgvIcNVsgY7wPwCnOcIEU="
+    },
+    {
+      "path": "style.css",
+      "bytes": 3572,
+      "integrity": "sha256-WePdYyEBCpitKiIXqhz7EtYT1UWJb8J7HQs+NjM1vAc="
+    },
+    {
+      "path": "trip-notes.js",
+      "bytes": 16197,
+      "integrity": "sha256-worwt63OkWdmmnFaKYwScCQGzbPJ3F65DbMj97+8zGw="
+    }
+  ]
+}

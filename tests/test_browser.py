@@ -50,6 +50,8 @@ class PlannerBrowserTest(unittest.TestCase):
         missing = []
         page.on("response", lambda r: missing.append(r.url) if r.status >= 400 else None)
         page.goto(self.url)
+        expect(page.locator("#nav-journey")).to_have_attribute("aria-current", "page")
+        page.locator("#nav-discover").click()
         cards = page.locator("#cards button")
         expect(cards).to_have_count(9)
         page.locator("#show-more").click()
@@ -93,6 +95,7 @@ class PlannerBrowserTest(unittest.TestCase):
     def test_catalogue_without_editorial_asset(self):
         self.page.route("**/trip-notes.js*", lambda route: route.abort())
         self.page.goto(self.url)
+        self.page.locator("#nav-discover").click()
         expect(self.page.locator("#cards button")).to_have_count(9)
         self.page.locator("#plan-menu").select_option("blue")
         expect(self.page.locator("#dtitle")).to_have_text("Blue Bay im Glasbodenboot")
@@ -104,6 +107,7 @@ class PlannerBrowserTest(unittest.TestCase):
     def test_saved_list_survives_tab_changes(self):
         page = self.page
         page.goto(self.url)
+        page.locator("#nav-discover").click()
         expect(page.locator("#cards button")).to_have_count(9)
         page.evaluate('localStorage.setItem("mu-favs-v1", JSON.stringify(["hotel", "obsolete", null]))')
         page.reload()
@@ -112,6 +116,7 @@ class PlannerBrowserTest(unittest.TestCase):
         expect(page.locator("#cards [data-id]")).to_have_count(1)
         other = self.context.new_page()
         other.goto(self.url)
+        other.locator("#nav-discover").click()
         page.locator("#plan-menu").select_option("blue")
         page.locator(".stop-detail summary").first.click()
         page.locator("#mark").click()
@@ -131,6 +136,7 @@ class PlannerBrowserTest(unittest.TestCase):
     def test_back_and_forward_keep_filtered_list(self):
         page = self.page
         page.goto(self.url)
+        page.locator("#nav-discover").click()
         page.locator('[data-search="Museen"]').click()
         previous_count = page.locator("#count").text_content()
         card = page.locator("[data-id=dodo]")
@@ -143,6 +149,29 @@ class PlannerBrowserTest(unittest.TestCase):
         page.go_forward()
         expect(page.locator("#detail")).to_be_visible()
         expect(page.locator("#route-trip")).to_have_value("dodo")
+
+    def test_back_dismisses_one_sheet_and_keeps_current_screen(self):
+        page = self.page
+        page.goto(self.url)
+        page.locator("#nav-discover").click()
+        page.locator("#nav-journey").click()
+        for trigger, sheet in [
+            ("#journey [data-action=settings]", ".journey-dialog"),
+            ("#open-offline", "#offline-dialog"),
+        ]:
+            with self.subTest(dialog=sheet):
+                page.locator(trigger).click()
+                expect(page.locator(sheet)).to_be_visible()
+                page.go_back()
+                expect(page.locator(sheet)).to_be_hidden()
+                expect(page.locator("#journey")).to_be_visible()
+                page.go_forward()
+                expect(page.locator(sheet)).to_be_visible()
+                page.locator(sheet).get_by_role("button", name=re.compile("Abbrechen|Schliessen")).click()
+                page.wait_for_function("!history.state?.sheet")
+                expect(page.locator("#journey")).to_be_visible()
+        page.go_back()
+        expect(page.locator("#chooser")).to_be_visible()
 
     def test_map_files_can_fail_independently(self):
         for file, message in [("island", "Inselkontur"), ("routes", "Strassenvorschau")]:
