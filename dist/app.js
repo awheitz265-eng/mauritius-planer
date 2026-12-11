@@ -818,7 +818,14 @@ const money=(n,c)=>new Intl.NumberFormat("de-CH",{style:"currency",currency:c,ma
 
 const mapCoordinates=(stop)=>stop[2]+","+stop[1];
 const mapUrl=(stop)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapCoordinates(stop));
-const mapsTarget=' target="_top" rel="noreferrer"';
+const androidMaps=navigator.userAgentData?.platform==="Android" || /Android/i.test(navigator.userAgent);
+const webMapsTarget=' target="_top" rel="noreferrer"';
+const mapsTarget=androidMaps?' target="_self" rel="noreferrer"':webMapsTarget;
+function mapsLaunchUrl(stop){
+ const web=mapUrl(stop);
+ if(!androidMaps)return web;
+ return "intent://"+web.slice("https://".length)+"#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url="+encodeURIComponent(web)+";end";
+}
 const ext=' target="_blank" rel="noopener noreferrer"';
 for(const [cat,label] of Object.entries(categories)){
  const group=document.createElement("optgroup");group.label=label+" (10)";
@@ -947,9 +954,9 @@ function mapHtml(p){
   let action;
   if(ids.length===1){
    const stop=pts[ids[0]];
-   action='href="'+esc(mapUrl(stop))+'"'+mapsTarget+' aria-label="'+esc(stop[0])+' in Google Maps öffnen"';
+   action='href="'+esc(mapsLaunchUrl(stop))+'"'+mapsTarget+' aria-label="'+esc(stop[0])+' in Google Maps öffnen"';
   }else{
-   const links=ids.map(i=>'<a id="map-choice-'+key+'-'+i+'" href="'+esc(mapUrl(pts[i]))+'"'+mapsTarget+'>'+esc((i||"H")+' · '+pts[i][0])+'</a>').join("");
+   const links=ids.map(i=>'<a id="map-choice-'+key+'-'+i+'" href="'+esc(mapsLaunchUrl(pts[i]))+'"'+mapsTarget+'>'+esc((i||"H")+' · '+pts[i][0])+'</a>').join("");
    groupMenus.push('<div id="'+menuId+'" class="map-group-choices" role="group" aria-label="Orte bei Markierung '+label+'" hidden><strong>Ort in Google Maps öffnen</strong>'+links+'<button type="button">Auswahl schliessen</button></div>');
    action='href="#'+menuId+'" role="button" aria-controls="'+menuId+'" aria-expanded="false" aria-label="Orte bei Markierung '+label+' auswählen"';
   }
@@ -1090,32 +1097,36 @@ function mapsDestination(stops){
  const destination=stops.length>1
   ? '<label for="maps-stop">Stopp für Google Maps</label><select id="maps-stop">'+stops.map((stop,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(stop[0])+'</option>').join("")+'</select>'
   : '<strong class="maps-name">'+esc(first[0])+'</strong>';
+ const webLink=androidMaps?'<a id="maps-web" href="'+esc(mapUrl(first))+'"'+webMapsTarget+'>Maps-Weblink öffnen</a>':"";
  return '<div class="maps-destination">'+destination+
-  '<div class="maps-actions"><a id="maps-open" href="'+esc(mapUrl(first))+'"'+mapsTarget+'>In Google Maps öffnen</a>'+
+  '<div class="maps-actions"><a id="maps-open" href="'+esc(mapsLaunchUrl(first))+'"'+mapsTarget+'>'+(androidMaps?'Maps-App öffnen':'In Google Maps öffnen')+'</a>'+webLink+
   '<button id="maps-copy" type="button">Koordinaten kopieren</button></div>'+
   '<span id="maps-status" role="status"></span>'+
-  '<input id="maps-coordinates" aria-label="Koordinaten zum Kopieren" readonly hidden></div>';
+  '<input id="maps-coordinates" aria-label="Koordinaten zum Kopieren" value="'+esc(mapCoordinates(first))+'" readonly'+(androidMaps?'':' hidden')+'></div>';
 }
 function bindMapsDestination(stops){
- const select=$("#maps-stop"),link=$("#maps-open"),field=$("#maps-coordinates"),status=$("#maps-status");
+ const select=$("#maps-stop"),link=$("#maps-open"),webLink=$("#maps-web");
+ const field=$("#maps-coordinates"),status=$("#maps-status");
  const selectedStop=()=>stops[select?select.selectedIndex:0];
  select?.addEventListener("change",()=>{
-  link.href=mapUrl(selectedStop());
-  field.hidden=true;
+  const stop=selectedStop();
+  link.href=mapsLaunchUrl(stop);
+  if(webLink)webLink.href=mapUrl(stop);
+  field.value=mapCoordinates(stop);
+  field.hidden=!androidMaps;
   status.textContent="";
  });
  $("#maps-copy").addEventListener("click",async()=>{
-  const stop=selectedStop(),coordinates=mapCoordinates(stop);
+  const stop=selectedStop();
   try{
-   await navigator.clipboard.writeText(coordinates);
+   await navigator.clipboard.writeText(mapCoordinates(stop));
    if(stop===selectedStop()){
-    field.hidden=true;
+    field.hidden=!androidMaps;
     status.textContent="Koordinaten kopiert.";
    }
   }catch{
    if(stop!==selectedStop())return;
    status.textContent="Die Koordinaten sind markiert. Wähle «Kopieren» im Menü deines Geräts.";
-   field.value=coordinates;
    field.hidden=false;
    field.focus();
    field.select();
@@ -1125,7 +1136,7 @@ function bindMapsDestination(stops){
 function stopDetails(s,i){
  const photo=stopPhotos[s[0]];
  const pic=photo?'<figure class="stop-photo"><img loading="lazy" decoding="async" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+photoCredit(photo)+'</figcaption></figure>':"";
- return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+mapsTarget+'>Kartenpunkt in Google Maps öffnen <small>· online</small></a></div></details></li>';
+ return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapsLaunchUrl(s))+'"'+mapsTarget+'>Kartenpunkt in Google Maps öffnen <small>· online</small></a></div></details></li>';
 }
 function tripReadMore(p){
  const e=extraNotes[p.id];

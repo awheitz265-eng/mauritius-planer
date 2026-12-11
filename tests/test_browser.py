@@ -6,7 +6,7 @@ import unittest
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -145,6 +145,61 @@ class PlannerBrowserTest(unittest.TestCase):
             "api": ["1"], "query": ["-20.44304,57.71635"]
         })
         self.assertEqual(self.context.pages, [page])
+
+    def test_android_taps_request_maps_app_and_offer_current_web_destination(self):
+        android_ua = ("Mozilla/5.0 (Linux; Android 17; SM-F966B) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36")
+        for width in [360, 880]:
+            with self.subTest(width=width), self.browser.new_context(
+                user_agent=android_ua, viewport={"width": width, "height": 850},
+                is_mobile=True, has_touch=True,
+            ) as android:
+                page = android.new_page()
+                page.on("pageerror", lambda exc: self.errors.append(str(exc)))
+                android.route("https://www.google.com/maps/**", lambda route: route.fulfill(
+                    content_type="text/plain", body="Maps destination"
+                ))
+                page.goto(self.url)
+                page.locator("#nav-discover").tap()
+                page.locator("#plan-menu").select_option("north")
+                field = page.locator("#maps-coordinates")
+                expect(field).to_be_visible()
+                self.assertEqual(field.input_value().replace(" ", ""), "-20.104,57.579")
+                page.locator("#maps-stop").select_option(index=1)
+                self.assertEqual(field.input_value().replace(" ", ""), "-19.98653,57.62228")
+                web = page.locator("#maps-web")
+                expect(web).to_be_visible()
+                expect(web).to_have_attribute("target", "_top")
+                web_url = "https://www.google.com/maps/search/?api=1&query=-19.98653%2C57.62228"
+                expect(web).to_have_attribute("href", web_url)
+
+                # Observe Chromium's navigation requests before native protocol dispatch.
+                cdp = android.new_cdp_session(page)
+                cdp.send("Page.enable")
+                requests = []
+                cdp.on("Page.frameRequestedNavigation", lambda event: requests.append(event))
+                stop = page.locator(".stop-detail").nth(1)
+                stop.locator("summary").tap()
+                pin = page.locator("#mapdraw svg").get_by_role("link", name=re.compile("Notre-Dame"))
+                for link in [page.locator("#maps-open"), stop.locator('a[href^="intent:"]'), pin]:
+                    expect(link).to_have_attribute("target", "_self")
+                    link.tap()
+                    self.assertTrue(requests, "Tap did not request a navigation")
+                    navigation = requests.pop()
+                    self.assertEqual(navigation["reason"], "anchorClick")
+                    self.assertEqual(navigation["disposition"], "currentTab")
+                    url, fragment = navigation["url"].split("#", 1)
+                    self.assertEqual(url, web_url.replace("https:", "intent:"))
+                    fields = fragment.split(";")
+                    self.assertEqual(fields[0], "Intent")
+                    self.assertEqual(fields[-1], "end")
+                    self.assertIn("scheme=https", fields)
+                    self.assertIn("package=com.google.android.apps.maps", fields)
+                    self.assertIn("S.browser_fallback_url=" + quote(web_url, safe=""), fields)
+
+                web.tap()
+                expect(page).to_have_url(web_url)
+                self.assertEqual(android.pages, [page])
 
     def test_coordinates_remain_available_when_clipboard_is_blocked(self):
         page = self.page
