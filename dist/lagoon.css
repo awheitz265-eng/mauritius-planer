@@ -30,7 +30,9 @@
 .maps-destination label,.maps-name { display: block; font-size: .88rem; font-weight: 680; margin-bottom: 4px; }
 .maps-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
 #maps-open { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 9px 15px; border-radius: 12px; color: white; background: var(--blue); font-size: .91rem; font-weight: 680; text-decoration: none; }
-#maps-web { display: inline-flex; align-items: center; min-height: var(--touch); padding-inline: 8px; font-size: .91rem; font-weight: 680; }
+#maps-web,#maps-android { display: inline-flex; align-items: center; min-height: var(--touch); padding-inline: 8px; font-size: .91rem; font-weight: 680; }
+#maps-options { margin-top: 6px; }
+#maps-options summary { cursor: pointer; width: fit-content; padding-block: 10px; font-size: .9rem; }
 #maps-status:not(:empty) { display: block; margin-top: 6px; color: var(--mute); font-size: .85rem; }
 #maps-coordinates { margin-top: 6px; font-variant-numeric: tabular-nums; }
 .map-tools { display: flex; justify-content: flex-end; margin: 6px 0; }

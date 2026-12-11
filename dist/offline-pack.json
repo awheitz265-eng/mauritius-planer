@@ -1,6 +1,16 @@
 {
-  "version": "aa4c2b54cd82202f48a13a842d2041f865f4d10bf8419cc3c0ad17e5624126cd",
+  "version": "63d3d545685dbd78e83c6b6d135345f56edbaebac3339f7da1929906d1b98b78",
   "files": [
+    {
+      "path": "android-start.js",
+      "bytes": 1460,
+      "integrity": "sha256-FpSJ/lg2dXodcRqJukOvN1rgVqBVWx2VU1kuLKRPPXU="
+    },
+    {
+      "path": "android.html",
+      "bytes": 621,
+      "integrity": "sha256-RarER6cQaMSO7NpuYyxctCvoeYyhA30FC0rh1m6HDjM="
+    },
     {
       "path": "app-shell.css",
       "bytes": 13582,
@@ -8,8 +18,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 69720,
-      "integrity": "sha256-fx8giTAZ1W6wszqGn16reXLU06MyxqhN2dNZYuyr+VU="
+      "bytes": 71033,
+      "integrity": "sha256-tyoTVTzw9q5Tht7voEhVYSkmEpEXNfa7d5xkp8LE9G8="
     },
     {
       "path": "bay.webp",
@@ -84,7 +94,7 @@
     {
       "path": "index.html",
       "bytes": 10711,
-      "integrity": "sha256-ICibUjkcqD9N0MEZ5xy1UCWuQa7CsUZcl6Q7jqUsPI8="
+      "integrity": "sha256-nzhMi+D+X1zM8+939awbEfz+EEWUg4Rn9ahm2rhlfTQ="
     },
     {
       "path": "island.json",
@@ -93,8 +103,8 @@
     },
     {
       "path": "lagoon.css",
-      "bytes": 5908,
-      "integrity": "sha256-cqPTu8yx9RC+dB8dG364BafQek7dKTPrXLAyyWPtuUI="
+      "bytes": 6059,
+      "integrity": "sha256-PnaGKLIRABF8QyX0LVyrXPkbxrI4kxI7HoI4/YeocNc="
     },
     {
       "path": "manifest.webmanifest",

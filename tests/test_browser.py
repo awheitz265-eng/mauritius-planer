@@ -2,6 +2,7 @@
 import os
 import re
 import threading
+import time
 import unittest
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -146,6 +147,16 @@ class PlannerBrowserTest(unittest.TestCase):
         })
         self.assertEqual(self.context.pages, [page])
 
+    def tap_and_wait_for_navigation(self, page, link, requests):
+        requests.clear()
+        link.tap()
+        # CDP's notification can arrive after Playwright completes the touch action.
+        deadline = time.monotonic() + 3
+        while not requests and time.monotonic() < deadline:
+            page.wait_for_timeout(20)
+        self.assertTrue(requests, f"No browser navigation after tapping {link}")
+        return requests[0]
+
     def test_android_taps_request_maps_app_and_offer_current_web_destination(self):
         android_ua = ("Mozilla/5.0 (Linux; Android 17; SM-F966B) AppleWebKit/537.36 "
                       "(KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36")
@@ -183,9 +194,7 @@ class PlannerBrowserTest(unittest.TestCase):
                 pin = page.locator("#mapdraw svg").get_by_role("link", name=re.compile("Notre-Dame"))
                 for link in [page.locator("#maps-open"), stop.locator('a[href^="intent:"]'), pin]:
                     expect(link).to_have_attribute("target", "_self")
-                    link.tap()
-                    self.assertTrue(requests, "Tap did not request a navigation")
-                    navigation = requests.pop()
+                    navigation = self.tap_and_wait_for_navigation(page, link, requests)
                     self.assertEqual(navigation["reason"], "anchorClick")
                     self.assertEqual(navigation["disposition"], "currentTab")
                     url, fragment = navigation["url"].split("#", 1)
@@ -200,6 +209,75 @@ class PlannerBrowserTest(unittest.TestCase):
                 web.tap()
                 expect(page).to_have_url(web_url)
                 self.assertEqual(android.pages, [page])
+
+    def desktop_touch_page(self):
+        context = self.browser.new_context(
+            user_agent=("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"),
+            viewport={"width": 880, "height": 850}, has_touch=True,
+        )
+        self.addCleanup(context.close)
+        context.add_init_script("""Object.defineProperty(navigator, 'userAgentData', {
+            value: {platform: 'Linux', mobile: false}
+        });""")
+        page = context.new_page()
+        page.on("pageerror", lambda exc: self.errors.append(str(exc)))
+        return page
+
+    def test_desktop_touch_offers_android_and_manual_link_copy(self):
+        page = self.desktop_touch_page()
+        page.add_init_script("""Object.defineProperty(navigator, 'clipboard', {value: {
+            writeText: async () => { throw new DOMException('Clipboard blocked', 'NotAllowedError'); }
+        }})""")
+        page.goto(self.url + "dist/")
+        page.locator("#nav-route").tap()
+        page.locator("#route-trip").select_option("blue")
+        page.locator("#maps-stop").select_option(index=1)
+        web_url = "https://www.google.com/maps/search/?api=1&query=-20.405%2C57.71"
+        launch = page.locator("#maps-open")
+        expect(launch).to_have_attribute("href", web_url)
+        native = page.locator("#maps-android")
+        summary = page.locator("#maps-options summary")
+        summary.tap()
+        expect(native).to_be_visible()
+        summary.tap()
+        expect(native).to_be_hidden()
+        launch.evaluate("a => a.addEventListener('click', e => e.preventDefault(), {once: true})")
+        launch.tap()
+        expect(native).to_be_visible()
+        intent = (
+            web_url.replace("https:", "intent:") + "#Intent;scheme=https;"
+            "package=com.google.android.apps.maps;S.browser_fallback_url="
+            + quote(web_url, safe="") + ";end"
+        )
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Page.enable")
+        requests = []
+        cdp.on("Page.frameRequestedNavigation", lambda event: requests.append(event))
+        navigation = self.tap_and_wait_for_navigation(page, native, requests)
+        self.assertEqual(navigation["url"], intent)
+        page.locator("#maps-copy-link").tap()
+        field = page.locator("#maps-link-field")
+        expect(field).to_be_visible()
+        expect(field).to_have_value(web_url)
+        self.assertTrue(field.evaluate("element => element.readOnly"))
+
+    def test_android_entry_works_with_desktop_user_agent(self):
+        page = self.desktop_touch_page()
+        page.goto(self.url + "dist/?maps=android")
+        expect(page.locator("#nav-route")).to_have_attribute("aria-current", "page")
+        page.locator("#route-trip").select_option("blue")
+        web_url = "https://www.google.com/maps/search/?api=1&query=-20.44304%2C57.71635"
+        launch = page.locator("#maps-open")
+        expect(launch).to_have_accessible_name("Maps-App öffnen")
+        self.assertEqual(launch.get_attribute("href"), (
+            web_url.replace("https:", "intent:") + "#Intent;scheme=https;"
+            "package=com.google.android.apps.maps;S.browser_fallback_url="
+            + quote(web_url, safe="") + ";end"
+        ))
+        web_link = page.locator("#maps-web")
+        expect(web_link).to_be_visible()
+        expect(web_link).to_have_attribute("href", web_url)
 
     def test_coordinates_remain_available_when_clipboard_is_blocked(self):
         page = self.page

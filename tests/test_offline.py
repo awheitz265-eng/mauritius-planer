@@ -90,6 +90,50 @@ class OfflineTest(unittest.TestCase):
         build = runpy.run_path(str(ROOT / "build-offline.py"))["build"]
         (directory / "offline-pack.json").write_text(build(directory), encoding="utf-8")
 
+    def test_android_entry_leaves_offline_download_optional(self):
+        # Serve dist directly, as on the private Site.
+        standalone = self.root / "www" / "insel"
+        (self.site / "dist").rename(standalone)
+        url = self.url.split("/urlaub/")[0] + "/insel/"
+        page = self.open(url + "android.html")
+        expect(page).to_have_url(url + "?maps=android")
+        self.assertEqual(page.evaluate("caches.keys()"), [])
+        self.panel()
+        expect(page.locator("#offline-download")).to_have_text("Reise herunterladen")
+
+    def test_android_entry_updates_an_existing_pack_before_launch(self):
+        directory = self.site / "dist"
+        # Older installations stored their index and scripts but had no Android entry.
+        for file in ["android.html", "android-start.js"]:
+            (directory / file).unlink()
+        index = directory / "index.html"
+        current = index.read_text()
+        index.write_text(current.replace("<title>", "<title>Vorheriges Reisepaket · "))
+        self.rebuild(directory)
+        page = self.open(self.url)
+        self.assertIn("Vorheriges Reisepaket", page.title())
+        page.locator("#nav-discover").click()
+        page.locator("#plan-menu").select_option("blue")
+        page.locator("#mark").click()
+        expect(page.locator("#mark")).to_have_attribute("aria-pressed", "true")
+        self.panel()
+        self.download()
+
+        for file in ["android.html", "android-start.js"]:
+            shutil.copy2(ROOT / "dist" / file, directory / file)
+        index.write_text(current)
+        self.rebuild(directory)
+        page = self.open(self.url + "dist/android.html")
+        expect(page).to_have_url(self.url + "dist/?maps=android")
+        self.assertNotIn("Vorheriges Reisepaket", page.title())
+        self.server.offline = True
+        page = self.open(page.url, offline=True)
+        page.locator("#nav-saved").click()
+        page.locator('#cards [data-id="blue"]').click()
+        expect(page.locator("#maps-open")).to_have_text("Maps-App öffnen")
+        self.assertTrue(page.locator("#maps-open").get_attribute("href").startswith("intent:"))
+        self.assertNotIn("Vorheriges Reisepaket", page.title())
+
     def test_cold_start_at_repository_entry(self):
         page = self.open(self.url)
         expect(page.locator("#offline-panel")).to_have_count(1)

@@ -818,14 +818,15 @@ const money=(n,c)=>new Intl.NumberFormat("de-CH",{style:"currency",currency:c,ma
 
 const mapCoordinates=(stop)=>stop[2]+","+stop[1];
 const mapUrl=(stop)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapCoordinates(stop));
-const androidMaps=navigator.userAgentData?.platform==="Android" || /Android/i.test(navigator.userAgent);
+const androidEntry=new URLSearchParams(location.search).get("maps")==="android";
+const androidMaps=androidEntry || navigator.userAgentData?.platform==="Android" || /Android/i.test(navigator.userAgent);
 const webMapsTarget=' target="_top" rel="noreferrer"';
 const mapsTarget=androidMaps?' target="_self" rel="noreferrer"':webMapsTarget;
-function mapsLaunchUrl(stop){
+function androidMapsUrl(stop){
  const web=mapUrl(stop);
- if(!androidMaps)return web;
  return "intent://"+web.slice("https://".length)+"#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url="+encodeURIComponent(web)+";end";
 }
+const mapsLaunchUrl=androidMaps?androidMapsUrl:mapUrl;
 const ext=' target="_blank" rel="noopener noreferrer"';
 for(const [cat,label] of Object.entries(categories)){
  const group=document.createElement("optgroup");group.label=label+" (10)";
@@ -1098,40 +1099,57 @@ function mapsDestination(stops){
   ? '<label for="maps-stop">Stopp für Google Maps</label><select id="maps-stop">'+stops.map((stop,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(stop[0])+'</option>').join("")+'</select>'
   : '<strong class="maps-name">'+esc(first[0])+'</strong>';
  const webLink=androidMaps?'<a id="maps-web" href="'+esc(mapUrl(first))+'"'+webMapsTarget+'>Maps-Weblink öffnen</a>':"";
+ const manualAndroid=androidMaps?"":'<a id="maps-android" href="'+esc(androidMapsUrl(first))+'" target="_self" rel="noreferrer">Maps-App auf Android öffnen</a>';
  return '<div class="maps-destination">'+destination+
   '<div class="maps-actions"><a id="maps-open" href="'+esc(mapsLaunchUrl(first))+'"'+mapsTarget+'>'+(androidMaps?'Maps-App öffnen':'In Google Maps öffnen')+'</a>'+webLink+
   '<button id="maps-copy" type="button">Koordinaten kopieren</button></div>'+
-  '<span id="maps-status" role="status"></span>'+
-  '<input id="maps-coordinates" aria-label="Koordinaten zum Kopieren" value="'+esc(mapCoordinates(first))+'" readonly'+(androidMaps?'':' hidden')+'></div>';
+  '<input id="maps-coordinates" aria-label="Koordinaten zum Kopieren" value="'+esc(mapCoordinates(first))+'" readonly'+(androidMaps?'':' hidden')+'>'+
+  '<details id="maps-options"><summary>Weitere Möglichkeiten zum Öffnen</summary><div class="maps-actions">'+manualAndroid+
+  '<button id="maps-copy-link" type="button">Maps-Link kopieren</button></div>'+
+  '<input id="maps-link-field" aria-label="Google-Maps-Link zum Kopieren" value="'+esc(mapUrl(first))+'" readonly hidden></details>'+
+  '<span id="maps-status" role="status"></span></div>';
 }
 function bindMapsDestination(stops){
- const select=$("#maps-stop"),link=$("#maps-open"),webLink=$("#maps-web");
- const field=$("#maps-coordinates"),status=$("#maps-status");
+ const select=$("#maps-stop"),link=$("#maps-open"),webLink=$("#maps-web"),manualAndroid=$("#maps-android");
+ const field=$("#maps-coordinates"),linkField=$("#maps-link-field"),status=$("#maps-status");
+ const options=$("#maps-options");
  const selectedStop=()=>stops[select?select.selectedIndex:0];
  select?.addEventListener("change",()=>{
   const stop=selectedStop();
   link.href=mapsLaunchUrl(stop);
   if(webLink)webLink.href=mapUrl(stop);
+  if(manualAndroid)manualAndroid.href=androidMapsUrl(stop);
   field.value=mapCoordinates(stop);
   field.hidden=!androidMaps;
+  linkField.value=mapUrl(stop);
+  linkField.hidden=true;
   status.textContent="";
  });
- $("#maps-copy").addEventListener("click",async()=>{
+ function showAlternatives(){
+  requestAnimationFrame(()=>{
+   if(document.visibilityState==="visible")options.open=true;
+  });
+ }
+ link.addEventListener("click",showAlternatives);
+ webLink?.addEventListener("click",showAlternatives);
+ async function copy(input,success){
   const stop=selectedStop();
   try{
-   await navigator.clipboard.writeText(mapCoordinates(stop));
+   await navigator.clipboard.writeText(input.value);
    if(stop===selectedStop()){
-    field.hidden=!androidMaps;
-    status.textContent="Koordinaten kopiert.";
+    input.hidden=input!==field||!androidMaps;
+    status.textContent=success;
    }
   }catch{
    if(stop!==selectedStop())return;
-   status.textContent="Die Koordinaten sind markiert. Wähle «Kopieren» im Menü deines Geräts.";
-   field.hidden=false;
-   field.focus();
-   field.select();
+   input.hidden=false;
+   input.focus();
+   input.select();
+   status.textContent="Der Text ist markiert. Wähle «Kopieren» im Menü deines Geräts.";
   }
- });
+ }
+ $("#maps-copy").addEventListener("click",()=>copy(field,"Koordinaten kopiert."));
+ $("#maps-copy-link").addEventListener("click",()=>copy(linkField,"Maps-Link kopiert. Du kannst ihn in Chrome einfügen."));
 }
 function stopDetails(s,i){
  const photo=stopPhotos[s[0]];
@@ -1239,12 +1257,13 @@ offlineDialog.addEventListener("click",event=>{
  if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)offlineDialog.close();
 });
 $("#nav-discover").addEventListener("click",()=>{onlySaved=false;showCards();openView("discover",true);});
-$("#nav-route").addEventListener("click",()=>{
+function openRoute(){
  if(!active)renderDetail("west",false,true);
  else if($("#route-trip")?.value!==active)renderDetail(active,false,routeExample);
  else{openView("route");syncRoutePreview();}
  focusSection($("#route-heading"));
-});
+}
+$("#nav-route").addEventListener("click",openRoute);
 $("#nav-saved").addEventListener("click",()=>{onlySaved=true;category="all";query="";searchInput.value="";showAll=true;showCards();openView("saved",true);});
 menu.addEventListener("change",()=>{if(menu.value)renderDetail(menu.value,true);});
 more.addEventListener("click",()=>{showAll=true;showCards();rememberView("discover");const newlyVisible=cards.querySelector("button:nth-child(10)");if(newlyVisible)newlyVisible.focus();});
@@ -1259,6 +1278,7 @@ if(history.state?.planner){
  if(history.state.sheet)history.replaceState({planner:entry},"");
  restoreView(entry,false);
 }
+else if(androidEntry)openRoute();
 else{showCards();openView("journey");}
 function hasCoordinates(points,minLength){
  return Array.isArray(points)&&points.length>=minLength&&points.every(point=>
