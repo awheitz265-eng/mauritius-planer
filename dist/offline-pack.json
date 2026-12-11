@@ -1,5 +1,5 @@
 {
-  "version": "0eef91132ca41c60058dffd3049915fb32ba4fe3d1aa8e15cb1af41417e0b68d",
+  "version": "9c2f27175e5571e4aa792f924aa39c6f631184e407e3ad956c32b3e39b01b7a0",
   "files": [
     {
       "path": "app-shell.css",
@@ -8,8 +8,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 65160,
-      "integrity": "sha256-WTIP3apzaFuP1PWHgJDOb9t3HU9Ux/6i6pgtpqNkjfw="
+      "bytes": 68926,
+      "integrity": "sha256-W7YSq/0CiH6PhoMAcKWfxFjeHU67sy0s3iTFXJICh7I="
     },
     {
       "path": "bay.webp",
@@ -84,7 +84,7 @@
     {
       "path": "index.html",
       "bytes": 10711,
-      "integrity": "sha256-Oqq2kXyNt2kjnWzY1/uI37gfYUxs8Oo3P92ayi6kfNo="
+      "integrity": "sha256-0M3OXDwf8b1qBgJ9damd+Fo9q+jeK/6OdfbEs2KsKno="
     },
     {
       "path": "island.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "lagoon.css",
-      "bytes": 4522,
-      "integrity": "sha256-FNM5hL6MSLZCDClVrSYkgLgjjBzh/V5GMYbkswU7FtM="
+      "bytes": 5767,
+      "integrity": "sha256-aH+aEl8goRzYzF88wZkUwZRQRZxS6me5wvc+/uYNbjU="
     },
     {
       "path": "manifest.webmanifest",

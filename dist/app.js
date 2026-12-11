@@ -816,7 +816,9 @@ try{favorite=readFavorites();}catch{localAllowed=false;}
 const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=(n,c)=>new Intl.NumberFormat("de-CH",{style:"currency",currency:c,maximumFractionDigits:0}).format(n);
 
-const mapUrl=(s)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s[2]+","+s[1]);
+const mapCoordinates=(stop)=>stop[2]+","+stop[1];
+const mapUrl=(stop)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(mapCoordinates(stop));
+const mapsTarget=' target="_top" rel="noreferrer"';
 const ext=' target="_blank" rel="noopener noreferrer"';
 for(const [cat,label] of Object.entries(categories)){
  const group=document.createElement("optgroup");group.label=label+" (10)";
@@ -930,16 +932,31 @@ motion.addEventListener("change",()=>{if(motion.matches)pauseRoute();syncRoutePr
 function mapHtml(p){
  const coords=(x,y)=>[(x-57.23)*645+20,(-19.865-y)*685+12];
  const pts=[base,...p.stops], route=routeData?.[p.id];
- const toStr=(i)=>coords(i[1],i[2]).map(v=>v.toFixed(1)).join(",");
  const poly=(outline||[]).map(i=>coords(...i).map(v=>v.toFixed(1)).join(",")).join(" ");
  const path=(route?.line||[]).map(i=>coords(...i).map(v=>v.toFixed(1)).join(",")).join(" ");
  const box=zoom?(()=>{const q=pts.map(i=>coords(i[1],i[2])).concat((route?.line||[]).map(i=>coords(...i))); const xs=q.map(x=>x[0]),ys=q.map(x=>x[1]), l=Math.min(...xs), u=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
  const w=Math.min(425,Math.max(108,u-l+64)),h=Math.min(485,Math.max(96,b-t+60));return [Math.max(0,Math.min(425-w,(l+u-w)/2)),Math.max(0,Math.min(485-h,(t+b-h)/2)),w,h];})():[0,0,425,485];
  const factor=box[2]/425;
  const groups=[];
- pts.forEach((s,i)=>{const xy=coords(s[1],s[2]); let g=groups.find(g=>Math.hypot(xy[0]-g.xy[0],xy[1]-g.xy[1])<17*factor);
+ pts.forEach((s,i)=>{const xy=coords(s[1],s[2]); let g=groups.find(g=>Math.hypot(xy[0]-g.xy[0],xy[1]-g.xy[1])<42*factor);
   if(g)g.ids.push(i);else groups.push({xy,ids:[i]});});
- const markers=groups.map(({xy:[x,y],ids})=>'<g transform="translate('+x+' '+y+') scale('+factor+')"><rect x="'+(ids.length>1?17:10)*-1+'" y="-10" rx="8" width="'+(ids.length>1?34:20)+'" height="20" fill="#14264f" stroke="#fff" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" fill="#fff" font-size="'+(ids.length>1?9:11)+'" font-weight="800">'+ids.map(i=>i===0?"H":i).join("·")+"</text></g>").join("");
+ const groupMenus=[];
+ const markers=groups.map(({xy:[x,y],ids})=>{
+  const label=ids.map(i=>i||"H").join("·"),width=Math.max(26,label.length*8+12);
+  const key=ids.join("-"),pinId="map-pin-"+key,menuId="map-choices-"+key;
+  let action;
+  if(ids.length===1){
+   const stop=pts[ids[0]];
+   action='href="'+esc(mapUrl(stop))+'"'+mapsTarget+' aria-label="'+esc(stop[0])+' in Google Maps öffnen"';
+  }else{
+   const links=ids.map(i=>'<a id="map-choice-'+key+'-'+i+'" href="'+esc(mapUrl(pts[i]))+'"'+mapsTarget+'>'+esc((i||"H")+' · '+pts[i][0])+'</a>').join("");
+   groupMenus.push('<div id="'+menuId+'" class="map-group-choices" role="group" aria-label="Orte bei Markierung '+label+'" hidden><strong>Ort in Google Maps öffnen</strong>'+links+'<button type="button">Auswahl schliessen</button></div>');
+   action='href="#'+menuId+'" role="button" aria-controls="'+menuId+'" aria-expanded="false" aria-label="Orte bei Markierung '+label+' auswählen"';
+  }
+  return '<a id="'+pinId+'" class="map-pin" '+action+'><g transform="translate('+x+' '+y+') scale('+factor+')" aria-hidden="true">'+
+   '<circle r="33" fill="transparent"/><rect class="map-pin-badge" x="'+(-width/2)+'" y="-13" width="'+width+'" height="26" rx="10" fill="#14264f" stroke="#fff" stroke-width="2"/>'+
+   '<text x="0" y="4" text-anchor="middle" fill="white" font-size="13" font-weight="800">'+label+'</text></g></a>';
+ }).join("");
  const labels=places.map(([name,lon,lat])=>{const [x,y]=coords(lon,lat);if(groups.some(g=>Math.hypot(x-g.xy[0],y-g.xy[1])<14*factor))return "";
  return '<g transform="translate('+x+' '+y+') scale('+factor+')"><circle r="2" fill="#52658b"/><text x="4" y="-3" fill="#273d6a" font-size="12" font-weight="650" stroke="#f6f7ed" stroke-width="2.6" paint-order="stroke">'+esc(name)+'</text></g>';}).join("");
  const start=coords(...p.stops[0].slice(1,3)),end=coords(...p.stops.at(-1).slice(1,3));
@@ -955,14 +972,42 @@ function mapHtml(p){
  else if(!outline.length)status.push("Die Inselkontur ist nicht verfügbar.");
  if(p.id!=="hotel" && !route)status.push(routeData?"Die Strassenvorschau ist für diesen Ausflug nicht verfügbar.":"Die Strassenvorschau wird geladen.");
  const notice=status.length?'<p role="status">'+status.join(" ")+'</p>':"";
- return notice+'<div class="map-tools"><button id="mapzoom" type="button" aria-pressed="'+zoom+'">'+(zoom?'Ganze Insel':'Route vergrössern')+'</button></div><svg viewBox="'+box.join(" ")+'" role="img" aria-label="Mauritius, Lagekarte für '+esc(p.name)+'"><rect x="0" y="0" width="425" height="485" fill="#dfedf9"/><polygon points="'+poly+'" fill="#fff7df" stroke="#9e8d70" stroke-width="1.2"/>'+(path?'<polyline points="'+path+'" stroke="#fff" stroke-width="6" fill="none"'+width+'/><polyline points="'+path+'" stroke="#2456db" stroke-width="3.5" fill="none"'+width+'/>':"")+boat+labels+highlight+markers+'</svg>'+replay+'<p><strong>H</strong> Shandrani, <strong>'+(p.stops.length===1?"1":"1–"+p.stops.length)+'</strong> Stopps wie im Tagesablauf.</p>'+(route?'<p><span class="swatch"></span> <strong>ca. '+route.km+' km Strasse</strong> inkl. Rückfahrt'+(boatTrip?' · nur Transfer zum Treffpunkt':'')+'. '+(route.via?.length?'Über '+esc(route.via.join(', '))+'.':'')+'</p>':'')+(boat?'<p><span class="swatch boat"></span> Die Bootsetappe ist schematisch. Den Kurs bestimmt die Crew.</p>':boatTrip?'<p>Die Karte markiert das Büro als Treffpunkt und die Insel. Den Einstieg ins Boot vor Ort bestätigen.</p>':'')+'<p>Orientierung, keine Live-Navigation. <a href="https://www.openstreetmap.org/copyright"'+ext+'>© OpenStreetMap-Mitwirkende</a> · OSRM</p>';
+ return notice+'<div class="map-tools"><button id="mapzoom" type="button" aria-pressed="'+zoom+'">'+(zoom?'Ganze Insel':'Route vergrössern')+'</button></div>'+groupMenus.join("")+'<svg viewBox="'+box.join(" ")+'" role="group" aria-label="Mauritius, Lagekarte für '+esc(p.name)+'"><rect x="0" y="0" width="425" height="485" fill="#dfedf9"/><polygon points="'+poly+'" fill="#fff7df" stroke="#9e8d70" stroke-width="1.2"/>'+(path?'<polyline points="'+path+'" stroke="#fff" stroke-width="6" fill="none"'+width+'/><polyline points="'+path+'" stroke="#2456db" stroke-width="3.5" fill="none"'+width+'/>':"")+boat+labels+highlight+markers+'</svg>'+replay+'<p><strong>H</strong> Shandrani, <strong>'+(p.stops.length===1?"1":"1–"+p.stops.length)+'</strong> Stopps wie im Tagesablauf.</p>'+(route?'<p><span class="swatch"></span> <strong>ca. '+route.km+' km Strasse</strong> inkl. Rückfahrt'+(boatTrip?' · nur Transfer zum Treffpunkt':'')+'. '+(route.via?.length?'Über '+esc(route.via.join(', '))+'.':'')+'</p>':'')+(boat?'<p><span class="swatch boat"></span> Die Bootsetappe ist schematisch. Den Kurs bestimmt die Crew.</p>':boatTrip?'<p>Die Karte markiert das Büro als Treffpunkt und die Insel. Den Einstieg ins Boot vor Ort bestätigen.</p>':'')+'<p>Orientierung, keine Live-Navigation. <a href="https://www.openstreetmap.org/copyright"'+ext+'>© OpenStreetMap-Mitwirkende</a> · OSRM</p>';
 }
 function updateMap(p){
  const draw=$("#mapdraw");if(!draw)return;
  const focusedId=draw.contains(document.activeElement)?document.activeElement.id:"";
+ const openMenuId=draw.querySelector(".map-group-choices:not([hidden])")?.id;
  const rr=routeData?.[p.id];if(rr?.minutes && p.drive.startsWith("Fahrt ab")){const lo=Math.ceil(rr.minutes/5)*5;$("#drive-text").textContent="Ca. "+lo+"–"+(lo+20)+" Min. Auto total, Schätzung";}draw.innerHTML=mapHtml(p);
  if(routePreview.id!==p.id)resetRoute(p.id);
  bindRoutePreview();
+ const pins=Array.from(draw.querySelectorAll(".map-pin[aria-controls]"));
+ for(const pin of pins){
+  const menu=document.getElementById(pin.getAttribute("aria-controls"));
+  function expand(open){
+   pin.setAttribute("aria-expanded",String(open));
+   menu.hidden=!open;
+  }
+  function dismiss(){
+   expand(false);
+   pin.focus();
+  }
+  function toggle(event){
+   event.preventDefault();
+   if(!menu.hidden){dismiss();return;}
+   for(const other of pins){
+    other.setAttribute("aria-expanded","false");
+    document.getElementById(other.getAttribute("aria-controls")).hidden=true;
+   }
+   expand(true);
+   menu.querySelector("a").focus();
+  }
+  pin.addEventListener("click",toggle);
+  pin.addEventListener("keydown",event=>{if(event.key===" ")toggle(event);});
+  menu.querySelector("button").addEventListener("click",dismiss);
+  menu.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();dismiss();}});
+  if(menu.id===openMenuId)expand(true);
+ }
  $("#mapzoom").addEventListener("click",()=>{zoom=!zoom;updateMap(p);});
  if(focusedId)document.getElementById(focusedId)?.focus({preventScroll:true});
 }
@@ -1040,10 +1085,47 @@ function openView(view,move=false){
   window.scrollTo({top:0,behavior:"instant"});
  }
 }
+function mapsDestination(stops){
+ const first=stops[0];
+ const destination=stops.length>1
+  ? '<label for="maps-stop">Stopp für Google Maps</label><select id="maps-stop">'+stops.map((stop,i)=>'<option value="'+i+'">'+(i+1)+'. '+esc(stop[0])+'</option>').join("")+'</select>'
+  : '<strong class="maps-name">'+esc(first[0])+'</strong>';
+ return '<div class="maps-destination">'+destination+
+  '<div class="maps-actions"><a id="maps-open" href="'+esc(mapUrl(first))+'"'+mapsTarget+'>In Google Maps öffnen</a>'+
+  '<button id="maps-copy" type="button">Koordinaten kopieren</button></div>'+
+  '<span id="maps-status" role="status"></span>'+
+  '<input id="maps-coordinates" aria-label="Koordinaten zum Kopieren" readonly hidden></div>';
+}
+function bindMapsDestination(stops){
+ const select=$("#maps-stop"),link=$("#maps-open"),field=$("#maps-coordinates"),status=$("#maps-status");
+ const selectedStop=()=>stops[select?select.selectedIndex:0];
+ select?.addEventListener("change",()=>{
+  link.href=mapUrl(selectedStop());
+  field.hidden=true;
+  status.textContent="";
+ });
+ $("#maps-copy").addEventListener("click",async()=>{
+  const stop=selectedStop(),coordinates=mapCoordinates(stop);
+  try{
+   await navigator.clipboard.writeText(coordinates);
+   if(stop===selectedStop()){
+    field.hidden=true;
+    status.textContent="Koordinaten kopiert.";
+   }
+  }catch{
+   if(stop!==selectedStop())return;
+   status.textContent="Die Koordinaten sind markiert. Wähle «Kopieren» im Menü deines Geräts.";
+   field.value=coordinates;
+   field.hidden=false;
+   field.focus();
+   field.select();
+  }
+ });
+}
 function stopDetails(s,i){
  const photo=stopPhotos[s[0]];
  const pic=photo?'<figure class="stop-photo"><img loading="lazy" decoding="async" src="'+esc(photo[0])+'" alt="'+esc(photo[1])+'"><figcaption>'+photoCredit(photo)+'</figcaption></figure>':"";
- return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+ext+'>Kartenpunkt in Google Maps öffnen <small>· online</small></a></div></details></li>';
+ return '<li><span class="pin" aria-hidden="true">'+(i+1)+'</span><details class="stop-detail"><summary><span><strong>'+esc(s[0])+'</strong><span class="stop-time">'+esc(s[3])+'</span></span><span class="stop-expand">'+(photo?(photo[6]==='illustration'?'Illustration &amp; Tipp':'Foto &amp; Tipp'):'Stoppdetails')+'</span></summary><div class="stop-body">'+pic+'<p>'+esc(s[4])+'</p><a href="'+esc(mapUrl(s))+'"'+mapsTarget+'>Kartenpunkt in Google Maps öffnen <small>· online</small></a></div></details></li>';
 }
 function tripReadMore(p){
  const e=extraNotes[p.id];
@@ -1052,7 +1134,7 @@ function tripReadMore(p){
 function renderDetail(id,scroll=false,isExample=false){
  const p=plans.find(x=>x.id===id); if(!p)return;
  if(active!==id)zoom=false;active=id;routeExample=isExample;detail.hidden=false;
- detail.innerHTML='<button id="back-detail" type="button"><span aria-hidden="true">‹</span> Zurück</button>'+detailPhoto(p)+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+ '<div class="detail-shortcuts">'+(journey?'<button id="add-to-day" type="button">Für einen Tag einplanen</button>':'')+'<button id="jump-map" type="button">Karte &amp; Strecke <span aria-hidden="true">↓</span></button><button id="jump-stops" type="button">Tagesablauf <span aria-hidden="true">↓</span></button></div>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3 id="route-heading" tabindex="-1">'+(routeExample?'Beispielroute: ':'Route: ')+esc(p.name)+'</h3><div class="route-switch"><label for="route-trip">Ausflug auf der Karte wechseln</label><select id="route-trip"></select></div><div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3 id="stops-heading" tabindex="-1">Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+' <small>· online</small></a></li>';}).join("")+'</ul></details>';
+ detail.innerHTML='<button id="back-detail" type="button"><span aria-hidden="true">‹</span> Zurück</button>'+detailPhoto(p)+'<div class="detailTop"><div class="sectionhead"><div><span class="badge">'+esc(categories[p.cat])+'</span><h2 id="dtitle" tabindex="-1">'+esc(p.name)+'</h2></div><button id="mark" aria-pressed="'+favorite.has(id)+'">'+(favorite.has(id)?"♥ Gemerkt":"♡ Merken")+'</button></div><strong>'+esc(p.tone)+'</strong><p>'+esc(p.intro)+'</p><div class="meta"><span>'+esc(p.duration)+'</span><span id="drive-text">'+esc(p.drive)+'</span></div><p class="warning">'+esc(p.warning)+'</p>'+ '<div class="detail-shortcuts">'+(journey?'<button id="add-to-day" type="button">Für einen Tag einplanen</button>':'')+'<button id="jump-map" type="button">Karte &amp; Strecke <span aria-hidden="true">↓</span></button><button id="jump-stops" type="button">Tagesablauf <span aria-hidden="true">↓</span></button></div>'+tripReadMore(p)+'<p id="mark-note" aria-live="polite"></p></div><div class="cols"><div><div class="panel map"><h3 id="route-heading" tabindex="-1">'+(routeExample?'Beispielroute: ':'Route: ')+esc(p.name)+'</h3><div class="route-switch"><label for="route-trip">Ausflug auf der Karte wechseln</label><select id="route-trip"></select></div>'+mapsDestination(p.stops)+'<div id="mapdraw">'+mapHtml(p)+'</div></div><div class="panel budget"><h3>Budget für zwei</h3>'+(p.fees.length?'<div class="amount">'+esc(budgetFor(p))+'</div>'+p.fees.map(([label,c,n])=>'<p class="original-price">'+esc(label+" · Original für zwei: "+money(n*2,c))+'</p>').join(""):'<p class="amount">'+((p.id==="glass"||p.priceOpen)?"Preis offen":"Keine Tickets eingeplant")+'</p>')+'<p>'+esc(p.budget)+'</p></div></div><div class="panel"><h3 id="stops-heading" tabindex="-1">Tagesablauf ab Shandrani</h3><ol class="timeline">'+p.stops.map(stopDetails).join("")+'</ol><p><strong>Schluss:</strong> Rückkehr ins Hotel einplanen.</p></div></div><details class="sources"><summary>Quellen zu diesem Tag</summary><ul>'+p.refs.map(key=>{const [label,link]=source[key];return '<li><a href="'+esc(link)+'"'+ext+'>'+esc(label)+' <small>· online</small></a></li>';}).join("")+'</ul></details>';
  $("#back-detail").addEventListener("click",()=>{
   if(currentEntry?.depth>0)history.back();
   else openView("journey",true);
@@ -1061,6 +1143,7 @@ function renderDetail(id,scroll=false,isExample=false){
   openView("journey",true);
   journey.plan(id);
  });
+ bindMapsDestination(p.stops);
  const routeTrip=$("#route-trip");
  for(const group of menu.querySelectorAll("optgroup"))routeTrip.append(group.cloneNode(true));
  routeTrip.value=id;

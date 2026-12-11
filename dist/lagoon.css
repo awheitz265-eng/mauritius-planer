@@ -26,6 +26,12 @@
 .sources summary { min-height: 24px; font-weight: 700; }
 .route-switch { margin: 6px 0 9px; }
 .route-switch label { display: block; font-size: .85rem; font-weight: 680; margin-bottom: 4px; }
+.maps-destination { margin-block: 12px; padding-block: 12px; border-block: 1px solid var(--line); }
+.maps-destination label,.maps-name { display: block; font-size: .88rem; font-weight: 680; margin-bottom: 4px; }
+.maps-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+#maps-open { display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 9px 15px; border-radius: 12px; color: white; background: var(--blue); font-size: .91rem; font-weight: 680; text-decoration: none; }
+#maps-status:not(:empty) { display: block; margin-top: 6px; color: var(--mute); font-size: .85rem; }
+#maps-coordinates { margin-top: 6px; font-variant-numeric: tabular-nums; }
 .map-tools { display: flex; justify-content: flex-end; margin: 6px 0; }
 .map svg { display: block; width: 100%; max-height: 440px; height: auto; background: #dfedf9; border-radius: 14px; }
 .map p { font-size: .88rem; }
@@ -58,3 +64,12 @@
   .detailTop .sectionhead { flex-wrap: wrap; }
   .detail-shortcuts button { padding-inline: 11px; }
 }
+.map-pin { cursor: pointer; }
+.map-pin:hover .map-pin-badge,.map-pin:focus-visible .map-pin-badge,.map-pin[aria-expanded="true"] .map-pin-badge {
+  fill: #075745;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.map-group-choices:not([hidden]) { display: grid; gap: 4px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--sea); }
+.map-group-choices a { display: flex; align-items: center; min-height: var(--touch); padding-inline: 8px; }
+.map-group-choices button { justify-self: start; }
